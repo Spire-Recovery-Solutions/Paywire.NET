@@ -1,27 +1,28 @@
-Title: Introduction – Paywire Developer Documentation
+Title: Paywire Developer Documentation
 
 URL Source: https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html
 
-Published Time: Thu, 15 Jan 2026 21:10:01 GMT
+Published Time: Mon, 23 Nov 2026 23:12:21 GMT
 
 Markdown Content:
+# Introduction
+
 The Paywire Gateway implements different payment gateways, and offers a simple integration with an increasing number of features.
 
 Four integration options are available:
 
-1.   Application Programming Interface (API)
-2.   Off Site Buy Page (OSBP)
-3.   Checkout Page (via OSBP)
-4.   OCX Control
+1. Application Programming Interface (API)
+2. Off Site Buy Page (OSBP)
+3. Checkout Page (via OSBP)
+4. OCX Control
 
-The _API_ option allows the developer to use the Paywire Gateway features within their own application. This option is the most flexible, but requires a more complex implementation. More information on the API is detailed in the [API Reference](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-reference).
+The *API* option allows the developer to use the Paywire Gateway features within their own application. This option is the most flexible, but requires a more complex implementation. More information on the API is detailed in the [API Reference](#api-reference).
 
-The _OSBP_ is the quickest integration option, favored by most merchants and developers. For more information regarding OSBP, please refer to the [OSBP Reference](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#osbp-reference) section.
+The *OSBP* is the quickest integration option, favored by most merchants and developers. For more information regarding OSBP, please refer to the [OSBP Reference](#osbp-reference) section.
 
-The _OCX_ provides an easy-to-install component that can connect readers with the Paywire API or simplify integration with a built-in form that captures payment information. More information on the OCX is detailed in the [OCX Reference](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#ocx-reference).
+The *OCX* provides an easy-to-install component that can connect readers with the Paywire API or simplify integration with a built-in form that captures payment information. More information on the OCX is detailed in the [OCX Reference](#ocx-reference).
 
-URLs
-----
+# URLs
 
 The API and OSBP only accept HTTP POST.
 
@@ -29,12 +30,11 @@ Staging `https://dbstage1.paywire.com`
 
 Production `https://dbtranz.paywire.com`
 
-Authentication
---------------
+# Authentication
 
 > API/OCX Example:
 
-```
+```xml
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
       <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -55,7 +55,7 @@ If you do not have these credentials you may request them by emailing [support@p
 
 > OSBP Example:
 
-```
+```xml
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
       <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -67,17 +67,15 @@ If you do not have these credentials you may request them by emailing [support@p
 </PAYMENTREQUEST>
 ```
 
-To authenticate with the OSBP, first request a [Get Auth Token](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-get-auth-token) to retrieve an `AUTHTOKEN`, then submit it as a request parameter instead of `PWUSER` and `PWPASS`.
+To authenticate with the OSBP, first request a [Get Auth Token](#api-get-auth-token) to retrieve an `AUTHTOKEN`, then submit it as a request parameter instead of `PWUSER` and `PWPASS`.
 
-Common Structure
-----------------
+# Common Structure
 
-XML Requests
-------------
+## XML Requests
 
 > Common Request XML Elements:
 
-```
+```xml
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
       <PWVERSION>3</PWVERSION>
@@ -91,18 +89,19 @@ XML Requests
 </PAYMENTREQUEST>
 ```
 
-The API, OSBP and OCX ([using form](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#ocx-using-form)) all have a similar XML request structure.
+The API, OSBP and OCX ([using form](#ocx-using-form)) all have a similar XML request structure.
 
 `PAYMENTREQUEST` is the parent element to a `TRANSACTIONHEADER` block, and a `CUSTOMER` block when processing a payment.
 
-`TRANSACTIONHEADER` needs to always specify the [Authentication](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#authentication), `PWTRANSACTIONTYPE` and `PWVERSION` parameters as children.
+`TRANSACTIONHEADER` needs to always specify the [Authentication](#authentication), `PWTRANSACTIONTYPE` and `PWVERSION` parameters as children.
 
-XML Responses
--------------
+> There are other similarities with each transaction type that have been omitted from the above description.
+
+## XML Responses
 
 > OSBP Approved Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
    <PWINVOICENUMBER>0987654321234567889</PWINVOICENUMBER>
@@ -118,7 +117,7 @@ XML Responses
 
 > API Approved Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -137,7 +136,7 @@ XML Responses
 
 > OSBP Declined Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
    <PWINVOICENUMBER>0987654321234567889</PWINVOICENUMBER>
@@ -152,7 +151,7 @@ XML Responses
 
 > API Declined Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>DECLINED</RESULT>
@@ -194,16 +193,15 @@ The following XML parameters are returned by the OSBP, API, and the OCX when usi
 | EMAIL | string | The user's email address that was supplied at the start of the transaction. |
 | AUTHCODE | string | Authorization code associated with the transaction, if applicable. |
 | PWCID | string | Paywire Customer Identifier associated with a transaction. If the original request was to create a customer, then this will be the new customer ID. |
-| AVSCODE | string | Transaction AVS code result. Refer to [AVS Codes table](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#avs-codes). |
+| AVSCODE | string | Transaction AVS code result. Refer to [AVS Codes table](#avs-codes). |
 | CVVCODE | int | Transaction CVV result: `1` for a match, `0` for a failure. |
 | RECURRING | int | The periodic amount if the value under `PWCTRANSTYPE` is selected. |
 
-JSON Request/Response
----------------------
+## JSON Request/Response
 
 > Common Request XML Elements:
 
-```
+```xml
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
       <PWVERSION>3</PWVERSION>
@@ -222,8 +220,9 @@ JSON Request/Response
 
 > Common Request JSON Example (translated from the above XML):
 
-```
-{
+```xml
+ 
+    {
      "TRANSACTIONHEADER": {
       "PWVERSION": "3",
       "PWCLIENTID":"",
@@ -241,8 +240,9 @@ JSON Request/Response
 
 > Common Response JSON Example:
 
-```
-{
+```xml
+ 
+    {
      "PAYMENTRESPONSE": {
       "RESULT": "APPROVAL" ,
       "BATCHID": "1",
@@ -259,12 +259,10 @@ JSON Request/Response
     }
 ```
 
-Payscout supports both XML and JSON. Even though all examples are provided in XML there is an easy translation from XML to JSON as per the following examples on the right side.
+Payscout supports both XML and JSON. Even though all examples are provided in XML there is an easy translation from XML to JSON as per the following examples on the right side.  
+This design provides consistency across both formats, ensuring that all field names, hierarchy, and required values remain identical regardless of whether the message is exchanged in XML or JSON.
 
- This design provides consistency across both formats, ensuring that all field names, hierarchy, and required values remain identical regardless of whether the message is exchanged in XML or JSON.
-
-Test Cards
-----------
+# Test Cards
 
 The following are available for you to test with the Paywire gateway, expiration date can be set to any date.
 
@@ -287,10 +285,9 @@ The following are available for you to test with the Paywire gateway, expiration
 | Current/Savings | 121140399 | 3300674738 | For ME merchants |
 | Current/Savings | 121140399 | 3300674723 | For ME merchants |
 
-ACH Bank Details for generating Verify Decline Codes
-----------------------------------------------------
+## ACH Bank Details for generating Verify Decline Codes
 
-The following are Routing/Account combinations to generate ACH Verify Decline Codes: [ACH Verify Decline Codes.](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#ACH-Verify-Decline_Codes)
+The following are Routing/Account combinations to generate ACH Verify Decline Codes: [ACH Verify Decline Codes.](#ACH-Verify-Decline_Codes)
 
 | Account Type | Routing Number | Account Number | ResultCode |
 | --- | --- | --- | --- |
@@ -306,19 +303,17 @@ The following are Routing/Account combinations to generate ACH Verify Decline Co
 | Current/Savings | 061000052 | 999999910 | AVC10 |
 | Current/Savings | 061000052 | 999999990 | AVC0 |
 
-API Reference
--------------
+# API Reference
 
 The Application Programming Interface ("API") is the alternate subroutine interface to the Off Site Buy Page (OSBP). The API is primarily used by clients who wish to add payment acceptance methods to their existing application.
 
 Currently, the Paywire API accepts requests in XML using HTTP POST only.
 
-API Overview
-------------
+## API Overview
 
 > Source Code Example:
 
-```
+```csharp
 protected string pwPost(string url, string xmlPayload)
 {
   HttpWebRequest req;
@@ -353,32 +348,36 @@ protected string pwPost(string url, string xmlPayload)
 }
 ```
 
+```shell
+$ curl
+  https://dbstage1.paywire.com/API/pwapi
+  -X POST
+  -H "Content-Type: text/xml"
+  -d "$XML_Payload"
+```
+
 > `xmlPayload` is the only variable between different transaction types.
 
 To use the Paywire API you will need to:
 
-1.   Implement logic in your application to determine the transaction type required.
-2.   Collect the necessary information from the customer (where applicable), which may include PCI data. 
-3.   Build an XML string including authentication parameters and (at a minimum) mandatory fields for the transaction type being processed.
-4.   Send an HTTP POST containing the XML string to the Paywire API endpoint.
-5.   Receive an XML response to parse and use.
+1. Implement logic in your application to determine the transaction type required.
+2. Collect the necessary information from the customer (where applicable), which may include PCI data.
+3. Build an XML string including authentication parameters and (at a minimum) mandatory fields for the transaction type being processed.
+4. Send an HTTP POST containing the XML string to the Paywire API endpoint.
+5. Receive an XML response to parse and use.
 
-* * *
+---
 
-[![Image 1: API Process Flowchart](https://project.paywire.com/dbtranz/docs/OSBP/files/images/pwapiflowv1.png)](https://project.paywire.com/dbtranz/docs/OSBP/files/images/pwapiflowv1.png)
+[![API Process Flowchart](images/pwapiflowv1.png)](images/pwapiflowv1.png)
 
-API Endpoints
--------------
+## API Endpoints
 
 The same API endpoint is available for all requests, across all environments:
 
-```
-POST /API/pwapi 
-Content-Type: text/xml
-```
+`POST /API/pwapi`  
+`Content-Type: text/xml`
 
-API Transaction Types
----------------------
+## API Transaction Types
 
 The following transactions can be processed via the Paywire API.
 
@@ -390,8 +389,8 @@ Simply submit the relevant value in `PWTRANSACTIONTYPE`, along with the required
 | VOID | Void a transaction. The transaction amount must match the amount of the original transaction, and the `PWUNIQUEID` must match the unique identifier associated with the transaction to void. The transaction must be in the current open batch to void it. |
 | CREDIT | Credit a transaction. The transaction amount must be equal to or less than the amount to credit, and the `PWUNIQUEID` must match the unique identifier associated with the transaction to credit. Only transactions in a closed batch with a status of `SETTLED` can be credited. |
 | PREAUTH | Pre-authorize a card. |
-| GETAUTHTOKEN | Exchange your credentials for an `AUTHTOKEN` to use when calling the [OSBP](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#authentication). |
-| GETCONSUMERFEE | Input the sale amount to get adjustment, tax, and total transaction amounts. Relevant for merchants configured with Cash Discount or [Convenience Fees](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#convenience-fees). |
+| GETAUTHTOKEN | Exchange your credentials for an `AUTHTOKEN` to use when calling the [OSBP](#authentication). |
+| GETCONSUMERFEE | Input the sale amount to get adjustment, tax, and total transaction amounts. Relevant for merchants configured with Cash Discount or [Convenience Fees](#convenience-fees). |
 | CREATECUSTOMER | Creates a Customer in the Paywire Vault. |
 | GETCUSTOKENS | Lists tokens stored against a given customer. |
 | STORETOKEN | Validate a card and return a token. |
@@ -400,16 +399,16 @@ Simply submit the relevant value in `PWTRANSACTIONTYPE`, along with the required
 | BATCHINQUIRY | Get the current open batch summary. |
 | CLOSE | Close the current open batch. |
 | SEARCHTRANS | Query the database for transaction results. |
+| SEARCHBATCH | Query the database for batch summaries and, optionally, the transactions in each batch. |
 | GETPERIODICPLAN | Query the database for periodic plan details using `RECURRINGID`, `PWTOKEN` or `PWCID`. |
 | DELETERECURRING | Delete a periodic plan. |
 | SENDRECEIPT | Sends a receipt for a given transaction. |
 
-API One-Time-Sale
------------------
+## API One-Time-Sale
 
 > Card Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -445,7 +444,7 @@ API One-Time-Sale
 
 > E-Check Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -480,7 +479,7 @@ API One-Time-Sale
 
 > Approved Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -499,7 +498,7 @@ API One-Time-Sale
 
 > Declined Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>DECLINED</RESULT>
@@ -522,7 +521,7 @@ API One-Time-Sale
 
 > RCC - Remotely Created Checks Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -556,7 +555,7 @@ API One-Time-Sale
 
 > RCC - Remotely Created Checks Approved Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -577,90 +576,85 @@ API One-Time-Sale
 
 To process a Sale transaction, submit `SALE` in the `<PWTRANSACTIONTYPE />` parameter along with the mandatory fields.
 
-A `SALE` transaction now supports RCC: Remotely Created Checks.
-
- Remotely Created Checks, or RCC, is a broad term used to describe processing which clears transactions through a bank-to-bank file transfer rather than through the ACH network.
-
- Both RCC and ACH are used for web and phone transactions as well as one-time and recurring debits from bank accounts.
-
- The customer experience for RCC and ACH is the same for the most part.
-
- From the merchant's perspective, the process is almost identical.
+A `SALE` transaction now supports RCC: Remotely Created Checks.  
+Remotely Created Checks, or RCC, is a broad term used to describe processing which clears transactions through a bank-to-bank file transfer rather than through the ACH network.  
+Both RCC and ACH are used for web and phone transactions as well as one-time and recurring debits from bank accounts.  
+The customer experience for RCC and ACH is the same for the most part.  
+From the merchant's perspective, the process is almost identical.
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `SALE` |
-| PWSALEAMOUNT | ✓ | int/decimal | Amount of the transaction. |  |
-| PWINVOICENUMBER |  | string | Merchant’s unique invoice number to be associated with this transaction. If not submitted, this will be generated by the gateway and returned in the XML response. | `0/20`, Alphanumeric |
+| PWSALEAMOUNT | ✓ | int/decimal | Amount of the transaction. | |
+| PWINVOICENUMBER | | string | Merchant’s unique invoice number to be associated with this transaction. If not submitted, this will be generated by the gateway and returned in the XML response. | `0/20`, Alphanumeric |
 | PWMEDIA | ✓ | string | Defines the payment method. | Fixed options: `CC` and `ECHECK`. |
-| CARDNUMBER | (✓) | int | Card number to process payment with. Required only when `CC` is submitted in `PWMEDIA`. |  |
+| CARDNUMBER | (✓) | int | Card number to process payment with. Required only when `CC` is submitted in `PWMEDIA`. | |
 | EXP_MM | (✓) | string | Card expiry month. Required only when `CC` is submitted in `PWMEDIA`. | `2/2, >0, <=12` |
 | EXP_YY | (✓) | string | Card expiry year. Required only when `CC` is submitted in `PWMEDIA`. | `2/2` |
 | CVV2 | (✓) | int | Card Verification Value. Can only be required when `CC` is submitted in `PWMEDIA`. Requirement is configurable on a merchant-by-merchant basis. | `3/4` |
 | BANKACCTTYPE | (✓) | string | Type of Bank Account to process payment with. Required only when `ECHECK` is submitted in `PWMEDIA`. | `CHECKING`, `SAVINGS` |
-| ROUTINGNUMBER | (✓) | string | Routing number of Bank Account to process payment with. Required only when `ECHECK` is submitted in `PWMEDIA`. |  |
-| ACCOUNTNUMBER | (✓) | string | Account number of Bank Account to process payment with. Required only when `ECHECK` is submitted in `PWMEDIA`. |  |
-| ADDCUSTOMER |  | bool | Creates a customer and an associated token and returns a `PWCID` and a `PWTOKEN` in the response when set to `TRUE`. Overrides `REQUESTTOKEN` if also submitted. |  |
-| REQUESTTOKEN |  | bool | Creates a token and returns a `PWTOKEN` in the response when set to `TRUE`. By default, when not submitted, a `PWTOKEN` is returned when `CC` is submitted in `PWMEDIA` but not for `ECHECK`. |  |
-| PWCID |  | string | Paywire Customer Identifier. If `REQUESTTOKEN` is also submitted as `TRUE`, the created token will be associated with this customer. |  |
-| PWTOKEN |  | string | Unique token representing a customer's card or account details stored on the Paywire Gateway. Use instead of submitting `CARDNUMBER`, `EXP_MM`, `EXP_YY` and `CVV2` or `ROUTINGNUMBER` and `ACCOUNTNUMBER`. |  |
-| CUSTOMERNAME |  | string | Full name of the customer, possibly different to the Account Holder. |  |
-| FIRSTNAME |  | string | Account Holder's first name (required for RCC). |  |
-| LASTNAME |  | string | Account Holder's last name (required for RCC). |  |
-| COMPANYNAME |  | string | Customer's company name. |  |
-| ADDRESS1 |  | string | Account Holder's primary address (required for RCC). |  |
-| ADDRESS2 |  | string | Account Holder's secondary address (required for RCC). |  |
-| CITY |  | string | Account Holder's city of residence (required for RCC). |  |
-| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#convenience-fees) (required for RCC). |  |
-| COUNTRY |  | string | Account Holder's country of residence (required for RCC). |  |
-| ZIP |  | string | Account Holder's address postal/zip code (required for RCC) See important note on [Zip Codes](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Zip-codes). |  |
-| EMAIL |  | string | Account Holder's email address. |  |
-| PRIMARYPHONE |  | string | Account Holder's primary phone number. |  |
-| WORKPHONE |  | string | Account Holder's work phone number. |  |
-| DISABLECF |  | bool | Overrides applying a Convenience Fee or Cash Discount when set to `TRUE`, if configured. Note that Sales Tax will also be disabled. | Default: `FALSE` |
-| POSINDICATOR |  | string | Used in conjunction with Token Sales to apply Convenience Fees or Cash Discount for periodic payments handled outside Paywire. Submit this in the `TRANSACTIONHEADER` block. | `C`: Regular Token Sale `I`: First Payment of a Periodic Plan `R`: Subsequent Periodic Payment `T`: Last Payment of a Periodic Plan `P`: Periodic Payment |
-| PWADJAMOUNT |  | decimal | Adjustment amount. Used to set the Convenience Fee amount to be charged for this transaction. Allowed only when submitted with `POSINDICATOR` set to `P`. Submitting amounts larger than that configured for the merchant will be ignored. | `>0` |
-| ADJTAXRATE |  | decimal | Overrides the configured Sales Tax rate. |  |
-| PWCUSTOMID1 |  | string | Custom third-party ID to be associated with this transaction. |  |
-| PWRECEIPTDESC |  | string | Extra information to be displayed on the receipt. | `0/200` |
-| PWCASHIERID |  | string | Paywire-assigned cashier identifier. |  |
-| SECCODE |  | string | SEC Code for ECHECK payments. | `3/3``ICL (for RCC)` |
-| DESCRIPTION |  | string | Transaction custom description message. | `0/100` |
+| ROUTINGNUMBER | (✓) | string | Routing number of Bank Account to process payment with. Required only when `ECHECK` is submitted in `PWMEDIA`. | |
+| ACCOUNTNUMBER | (✓) | string | Account number of Bank Account to process payment with. Required only when `ECHECK` is submitted in `PWMEDIA`. | |
+| ADDCUSTOMER | | bool | Creates a customer and an associated token and returns a `PWCID` and a `PWTOKEN` in the response when set to `TRUE`. Overrides `REQUESTTOKEN` if also submitted. | |
+| REQUESTTOKEN | | bool | Creates a token and returns a `PWTOKEN` in the response when set to `TRUE`. By default, when not submitted, a `PWTOKEN` is returned when `CC` is submitted in `PWMEDIA` but not for `ECHECK`. | |
+| PWCID | | string | Paywire Customer Identifier. If `REQUESTTOKEN` is also submitted as `TRUE`, the created token will be associated with this customer. | |
+| PWTOKEN | | string | Unique token representing a customer's card or account details stored on the Paywire Gateway. Use instead of submitting `CARDNUMBER`, `EXP_MM`, `EXP_YY` and `CVV2` or `ROUTINGNUMBER` and `ACCOUNTNUMBER`. | |
+| CUSTOMERNAME | | string | Full name of the customer, possibly different to the Account Holder. | |
+| FIRSTNAME | | string | Account Holder's first name (required for RCC). | |
+| LASTNAME | | string | Account Holder's last name (required for RCC). | |
+| COMPANYNAME | | string | Customer's company name. | |
+| ADDRESS1 | | string | Account Holder's primary address (required for RCC). | |
+| ADDRESS2 | | string | Account Holder's secondary address (required for RCC). | |
+| CITY | | string | Account Holder's city of residence (required for RCC). | |
+| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](#convenience-fees) (required for RCC). | |
+| COUNTRY | | string | Account Holder's country of residence (required for RCC). | |
+| ZIP | | string | Account Holder's address postal/zip code (required for RCC) See important note on [Zip Codes](#Zip-codes). | |
+| EMAIL | | string | Account Holder's email address. | |
+| PRIMARYPHONE | | string | Account Holder's primary phone number. | |
+| WORKPHONE | | string | Account Holder's work phone number. | |
+| DISABLECF | | bool | Overrides applying a Convenience Fee or Cash Discount when set to `TRUE`, if configured. Note that Sales Tax will also be disabled. | Default: `FALSE` |
+| POSINDICATOR | | string | Used in conjunction with Token Sales to apply Convenience Fees or Cash Discount for periodic payments handled outside Paywire. Submit this in the `TRANSACTIONHEADER` block. | `C`: Regular Token Sale; `I`: First Payment of a Periodic Plan; `R`: Subsequent Periodic Payment; `T`: Last Payment of a Periodic Plan; `P`: Periodic Payment |
+| PWADJAMOUNT | | decimal | Adjustment amount. Used to set the Convenience Fee amount to be charged for this transaction. Allowed only when submitted with `POSINDICATOR` set to `P`. Submitting amounts larger than that configured for the merchant will be ignored. | `>0` |
+| ADJTAXRATE | | decimal | Overrides the configured Sales Tax rate. | |
+| PWCUSTOMID1 | | string | Custom third-party ID to be associated with this transaction. | |
+| PWRECEIPTDESC | | string | Extra information to be displayed on the receipt. | `0/200` |
+| PWCASHIERID | | string | Paywire-assigned cashier identifier. | |
+| SECCODE | | string | SEC Code for ECHECK payments. | `3/3` `ICL (for RCC)` |
+| DESCRIPTION | | string | Transaction custom description message. | `0/100` |
 
 ### Sale Response Parameters
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
 | RESULT | string | Transaction Result | `APPROVAL` , `DECLINED` ,`ERROR` |
-| RESPONSECODE | string | Card transaction response code returned from the processor. | Data varies based on processor config. See: [Processor-Decline-Code](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Processor-Decline-Code) |
-| RESTEXT | string | Transaction response message. |  |
-| BATCHID | string | Transaction batch ID. |  |
-| PWCLIENTID | string | Authentication credential provided to you by the administrator. |  |
-| PAYMETH | string | Method of payment that the transaction was processed with: `A` for web ACH, `C` for Card. |
-| PWUNIQUEID | string | The unique ID of the transaction. |  |
-| AHNAME | string | The full name of the account holder. |  |
-| AHFIRSTNAME | string | The first name of the account holder. |  |
-| AHLASTNAME | string | The last name of the account holder. |  |
-| PWADJAMOUNT | decimal | The adjustment amount of the transaction, applicable to Convenience Fee and Cash Discount transactions. |  |
-| AMOUNT | decimal | The total approved amount of the transaction, including any adjustments. |  |
-| MACCOUNT | string | The masked account number. |  |
+| RESPONSECODE | string | Card transaction response code returned from the processor. | Data varies based on processor config. See: [Processor-Decline-Code](#Processor-Decline-Code) |
+| RESTEXT | string | Transaction response message. | |
+| BATCHID | string | Transaction batch ID. | |
+| PWCLIENTID | string | Authentication credential provided to you by the administrator. | |
+| PAYMETH | string | Method of payment that the transaction was processed with: `A` for web ACH, `C` for Card. | |
+| PWUNIQUEID | string | The unique ID of the transaction. | |
+| AHNAME | string | The full name of the account holder. | |
+| AHFIRSTNAME | string | The first name of the account holder. | |
+| AHLASTNAME | string | The last name of the account holder. | |
+| PWADJAMOUNT | decimal | The adjustment amount of the transaction, applicable to Convenience Fee and Cash Discount transactions. | |
+| AMOUNT | decimal | The total approved amount of the transaction, including any adjustments. | |
+| MACCOUNT | string | The masked account number. | |
 | CCTYPE | string | For card payment, this is the cardbrand, for ACH payment, it is always `ACH` | `VISA`, `MC`, `DISC`, `AMEX`, `CUP`, `JCB`, `DINERS`, `ACH` |
-| PWINVOICENUMBER | string | The merchants unique invoice number associated with this transaction. |  |
-| PWTOKEN | string | The payment token for the payment method. |  |
-| PWCID | string | The customer ID. |  |
-| RECURRINGID | string | The plan UID for periodic payment plan. |  |
-| AUTHCODE | string | The auth code from the processor. |  |
-| AVSCODE | string | The AVS Response code from the processor. |  |
-| CVVCODE | string | The CVV Response code from the processor. |  |
-| ISDEBIT | Bool | Indicate if the card is a debit or credit card. | `TRUE`/`FALSE` |  |
+| PWINVOICENUMBER | string | The merchants unique invoice number associated with this transaction. | |
+| PWTOKEN | string | The payment token for the payment method. | |
+| PWCID | string | The customer ID. | |
+| RECURRINGID | string | The plan UID for periodic payment plan. | |
+| AUTHCODE | string | The auth code from the processor. | |
+| AVSCODE | string | The AVS Response code from the processor. | |
+| CVVCODE | string | The CVV Response code from the processor. | |
+| ISDEBIT | Bool | Indicate if the card is a debit or credit card. | `TRUE`/`FALSE` |
 
-API Periodic Sale
------------------
+## API Periodic Sale
 
 > Request Example:
 
-```
+```xml
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
       ...
@@ -678,11 +672,10 @@ API Periodic Sale
 ```
 
 > For brevity, parameters identical to the One-Time-Sale XML request structure have been summarized by `...`
-> 
-> 
+>
 > Approved Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -704,7 +697,7 @@ API Periodic Sale
 
 > Declined Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>ERROR</RESULT>
@@ -714,7 +707,7 @@ API Periodic Sale
 
 > This request demonstrates the functioning of Payment Total, the Payment total Amount is 120 and the sale amount is 50 with 2 payments, in the first payment, the sale will be 50, in the 2nd it will be 70.
 
-```
+```xml
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
       ...
@@ -733,23 +726,24 @@ API Periodic Sale
 </PAYMENTREQUEST>
 ```
 
-In order to create a Periodic setup, simply include the `<RECURRING>` block in addition to the [One-Time-Sale parameters](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-one-time-sale).
+In order to create a Periodic setup, simply include the `<RECURRING>` block in addition to the [One-Time-Sale parameters](#api-one-time-sale).
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
 | STARTON | ✓ | Date | Date the first payment must be charged. | Date Format `yyyy-mm-dd`. |
-| PAYMENTTOTAL |  | Int/Decimal | Payment Total Amount of Periodic transaction, Users can utilize this field if the recurring total cannot be divided by the payment count. | Paymentotal > (Payment Count * Single Amount). |
+| PAYMENTTOTAL | | Int/Decimal | Payment Total Amount of Periodic transaction, Users can utilize this field if the recurring total cannot be divided by the payment count. | Paymentotal > (Payment Count * Single Amount). |
 | FREQUENCY | ✓ | string | The frequency at which Periodic payments are charged. | `W`: Weekly, `B`: Bi-weekly, `M`: Monthly, `H`: Semi-monthly, `Q`: Quarterly, `S`: Semi-annual, `Y`: Yearly |
 | PAYMENTS | ✓ | int | Number of payments to process until the Periodic setup is expired. | 1/999 |
 
-API Delete Periodic Sale
-------------------------
+> The correct way to retrieve each Periodic transaction's `PWUNIQUEID` is to submit a [`SEARCHTRANS`](#api-search-transactions) request with the `RECURRINGID` in `COND_RECURRINGID`.
+
+## API Delete Periodic Sale
 
 To delete a Periodic Sale within the gateway, submit `DELETERECURRING` in the `<PWTRANSACTIONTYPE />` parameter along with the desired `RECURRINGID`.
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -772,11 +766,11 @@ To delete a Periodic Sale within the gateway, submit `DELETERECURRING` in the `<
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `DELETERECURRING` |
 | XOPTION | ✓ | Bool | Show the search result in XML or escaped XML. | `TRUE` or `FALSE` |
-| RECURRINGID | ✓ | int | Periodic Plan ID. |  |
+| RECURRINGID | ✓ | int | Periodic Plan ID. | |
 
 > Approved Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -789,7 +783,7 @@ To delete a Periodic Sale within the gateway, submit `DELETERECURRING` in the `<
 
 > Declined Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>ERROR</RESULT>
@@ -801,17 +795,16 @@ To delete a Periodic Sale within the gateway, submit `DELETERECURRING` in the `<
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
-| PWCLIENTID | string | Authentication credential provided to you by the administrator. |  |
-| PAYMETH | string | Method of payment that the transaction was processed with: `A` for web ACH, `C` for Card. |
-| AMOUNT | decimal | The total amount of the transaction, including tax and any adjustments. |  |
-| PWINVOICENUMBER | string | The merchants unique invoice number associated with this transaction. |  |
+| PWCLIENTID | string | Authentication credential provided to you by the administrator. | |
+| PAYMETH | string | Method of payment that the transaction was processed with: `A` for web ACH, `C` for Card. | |
+| AMOUNT | decimal | The total amount of the transaction, including tax and any adjustments. | |
+| PWINVOICENUMBER | string | The merchants unique invoice number associated with this transaction. | |
 
-API PreAuth
------------
+## API PreAuth
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -835,7 +828,7 @@ API PreAuth
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -853,14 +846,13 @@ API PreAuth
 </PAYMENTRESPONSE>
 ```
 
-To process a Pre-Authorization transaction, submit `PREAUTH` in the `<PWTRANSACTIONTYPE />` parameter. Mandatory fields are identical to the [API One-Time-Sale](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-one-time-sale).
+To process a Pre-Authorization transaction, submit `PREAUTH` in the `<PWTRANSACTIONTYPE />` parameter. Mandatory fields are identical to the [API One-Time-Sale](#api-one-time-sale).
 
-API Void
---------
+## API Void
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -879,7 +871,7 @@ API Void
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -900,16 +892,17 @@ To process a Void transaction, submit `VOID` in the `<PWTRANSACTIONTYPE />` para
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `VOID` |
-| PWSALEAMOUNT | ✓ | int/decimal | Amount of original transaction: Must match. |  |
-| PWINVOICENUMBER |  | string | The merchant's unique invoice number associated with this transaction. |  |
-| PWUNIQUEID | ✓ | int | Unique transaction ID returned in the transaction response, associated with the transaction being voided. |  |
+| PWSALEAMOUNT | ✓ | int/decimal | Amount of original transaction: Must match. | |
+| PWINVOICENUMBER | | string | The merchant's unique invoice number associated with this transaction. | |
+| PWUNIQUEID | ✓ | int | Unique transaction ID returned in the transaction response, associated with the transaction being voided. | |
 
-API Credit
-----------
+> A user can only void transactions in an open batch. Once a transaction is in a `SETTLED` status then a Credit is the only option.
+
+## API Credit
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -928,7 +921,7 @@ API Credit
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -952,18 +945,19 @@ To process a Credit transaction, submit `CREDIT` in the `<PWTRANSACTIONTYPE />` 
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `CREDIT` |
 | PWSALEAMOUNT | ✓ | int/decimal | Amount to refund. | Less than or equal to the original transaction. |
-| PWINVOICENUMBER |  | string | The merchant's unique invoice number associated with this transaction. |  |
-| PWUNIQUEID | ✓ | int | Unique transaction ID returned in the transaction response, associated with the transaction being voided. |  |
-| PWCUSTOMID1 |  | string | Custom third-party ID to be associated with this transaction. |  |
+| PWINVOICENUMBER | | string | The merchant's unique invoice number associated with this transaction. | |
+| PWUNIQUEID | ✓ | int | Unique transaction ID returned in the transaction response, associated with the transaction being voided. | |
+| PWCUSTOMID1 | | string | Custom third-party ID to be associated with this transaction. | |
 
-API Get Auth Token
-------------------
+> Credit transactions can only be processed against Sales in a `SETTLED` status, not older than 365 days.
+
+## API Get Auth Token
 
 ### Request Parameters
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
     <TRANSACTIONHEADER>
@@ -986,7 +980,7 @@ API Get Auth Token
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>SUCCESS</RESULT>
@@ -999,18 +993,17 @@ API Get Auth Token
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
 | RESULT | string | Status for the request. | `SUCCESS`, `ERROR` |
-| PWCLIENTID | string | Paywire-generated unique merchant identifier. |  |
-| PWINVOICENUMBER | string | Identifier for this request. |  |
-| AUTHTOKEN | string | The Authentication Token to be used when calling the [OSBP](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#authentication). |  |
+| PWCLIENTID | string | Paywire-generated unique merchant identifier. | |
+| PWINVOICENUMBER | string | Identifier for this request. | |
+| AUTHTOKEN | string | The Authentication Token to be used when calling the [OSBP](#authentication). | |
 
-API Get Consumer Fee
---------------------
+## API Get Consumer Fee
 
 ### Request Parameters
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -1037,19 +1030,21 @@ For merchants configured with Cash Discount or Convenience Fees, submit `GETCONS
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `GETCONSUMERFEE` |
-| PWSALEAMOUNT | ✓ | int/decimal | Sale amount. |  |
-| PWINVOICENUMBER |  | string | The merchant's unique invoice number associated with this transaction. |  |
+| PWSALEAMOUNT | ✓ | int/decimal | Sale amount. | |
+| PWINVOICENUMBER | | string | The merchant's unique invoice number associated with this transaction. | |
 | PWMEDIA | ✓ | string | Defines the payment method. | Fixed options: `CC` and `ECHECK`. |
-| DISABLECF |  | bool | Overrides applying a Cash Discount or Convenience Fee when set to `TRUE`, if configured. Note that Sales Tax will also be disabled. | Default: `FALSE` |
-| ADJTAXRATE |  | decimal | Overrides the configured Sales Tax rate. |  |
-| PWTOKEN |  | string | When submitted, returns customer or token details in the response. |  |
-| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#convenience-fees). |  |
+| DISABLECF | | bool | Overrides applying a Cash Discount or Convenience Fee when set to `TRUE`, if configured. Note that Sales Tax will also be disabled. | Default: `FALSE` |
+| ADJTAXRATE | | decimal | Overrides the configured Sales Tax rate. | |
+| PWTOKEN | | string | When submitted, returns customer or token details in the response. | |
+| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](#convenience-fees). | |
+
+> **Cash Discount:** `PWSALEAMOUNT` can be the Cash or Credit Price of the transaction, depending on the merchant configuration.
 
 ### Response Parameters
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -1089,44 +1084,43 @@ For merchants configured with Cash Discount or Convenience Fees, submit `GETCONS
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
 | RESULT | string | Status for the transaction. | `APPROVAL`, `SUCCESS`, `DECLINED`, `ERROR` |
-| PWCLIENTID | string | Paywire-generated unique merchant identifier. |  |
+| PWCLIENTID | string | Paywire-generated unique merchant identifier. | |
 | PAYMETH | string | Describes the payment method. | `C`: Card, `A`: ACH |
-| PWADJDESC | string | The description for the adjustment as set in the merchant configuration. |  |
-| PWSALETAX | decimal | The tax amount calculated by the gateway, based on the Sales Tax rate set in the merchant configuration. |  |
-| PWADJAMOUNT | decimal | The adjustment amount calculated by the gateway, based on the Adjustment rate or fixed amount set in the merchant configuration. This can be either the Cash Discount markdown or the Convenience Fee. |  |
-| PWSALEAMOUNT | decimal | The Sale amount submitted in the request. |  |
-| AMOUNT | decimal | The total amount of the transaction, including tax and any adjustments. |  |
-| PWINVOICENUMBER | string | The merchant's unique invoice number associated with this transaction. |  |
-| MERCHANTNAME | string | Name of the merchant as set in the merchant configuration. |  |
-| MID | string | The processor's merchant identifier. |  |
+| PWADJDESC | string | The description for the adjustment as set in the merchant configuration. | |
+| PWSALETAX | decimal | The tax amount calculated by the gateway, based on the Sales Tax rate set in the merchant configuration. | |
+| PWADJAMOUNT | decimal | The adjustment amount calculated by the gateway, based on the Adjustment rate or fixed amount set in the merchant configuration. This can be either the Cash Discount markdown or the Convenience Fee. | |
+| PWSALEAMOUNT | decimal | The Sale amount submitted in the request. | |
+| AMOUNT | decimal | The total amount of the transaction, including tax and any adjustments. | |
+| PWINVOICENUMBER | string | The merchant's unique invoice number associated with this transaction. | |
+| MERCHANTNAME | string | Name of the merchant as set in the merchant configuration. | |
+| MID | string | The processor's merchant identifier. | |
 | MERCHANTTYPE | string | The type of merchant as set in the merchant configuration. | `A`: General + Single SAP, `B`: Medical, `C`: General + Split SAP, `D`: Remote Check + SAP Invoices, `E`: Cash Discount, `F`: Convenience Fees |
-| ADJTAXRATE | decimal | The Sales Tax rate as set in the merchant configuration or submitted in the request. |  |
-| CARDSALESAMOUNT | decimal | The Card Sale amount before tax and any adjustments. Relevant for Cash Discount. |  |
-| CARDADJAMOUNT | decimal | The Adjustment amount for a Card transaction. Relevant for Cash Discount. |  |
-| CARDTAXAMOUNT | decimal | The calculated Sales Tax amount for a Card transaction. Relevant for Cash Discount. |  |
-| CARDTRANSACTIONAMOUNT | decimal | The total amount for a Card transaction after tax and any adjustments. Relevant for Cash Discount. |  |
-| CARDAMOUNTBEFORETAX | decimal | The adjusted amount for a Card transaction before adding tax. Relevant for Cash Discount. |  |
-| CASHSALESAMOUNT | decimal | The Cash Sale amount before tax and any adjustments. Relevant for Cash Discount. |  |
-| CASHTAXAMOUNT | decimal | The calculated Sales Tax amount for a Cash transaction. Relevant for Cash Discount. |  |
-| CASHTRANSACTIONAMOUNT | decimal | The total amount for a Cash transaction after tax and any adjustments. Relevant for Cash Discount. |  |
-| CASHAMOUNTBEFORETAX | decimal | The adjusted amount for a Cash transaction before adding tax. Relevant for Cash Discount. |  |
-| CDDESCRIPTIONVPOS | string | The descriptive text set in the merchant configuration. To be displayed on the VPOS payment page. |  |
-| CDDESCRIPTIONOSBP | string | The descriptive text set in the merchant config. to be displayed on the OSBP payment page. |  |
-| AHNAME | string | ACH Account Holder full name. Returned only when `ECHECK` in `PWMEDIA` and a valid `PWTOKEN` are submitted in the request. |  |
-| MACCOUNT | string | Masked Card or Account number. Returned only when a valid `PWTOKEN` is submitted in the request. |  |
-| ROUTINGNUMBER | string | U.S. Bank Account routing number. Returned only when `ECHECK` in `PWMEDIA` and a valid `PWTOKEN` are submitted in the request. |  |
+| ADJTAXRATE | decimal | The Sales Tax rate as set in the merchant configuration or submitted in the request. | |
+| CARDSALESAMOUNT | decimal | The Card Sale amount before tax and any adjustments. Relevant for Cash Discount. | |
+| CARDADJAMOUNT | decimal | The Adjustment amount for a Card transaction. Relevant for Cash Discount. | |
+| CARDTAXAMOUNT | decimal | The calculated Sales Tax amount for a Card transaction. Relevant for Cash Discount. | |
+| CARDTRANSACTIONAMOUNT | decimal | The total amount for a Card transaction after tax and any adjustments. Relevant for Cash Discount. | |
+| CARDAMOUNTBEFORETAX | decimal | The adjusted amount for a Card transaction before adding tax. Relevant for Cash Discount. | |
+| CASHSALESAMOUNT | decimal | The Cash Sale amount before tax and any adjustments. Relevant for Cash Discount. | |
+| CASHTAXAMOUNT | decimal | The calculated Sales Tax amount for a Cash transaction. Relevant for Cash Discount. | |
+| CASHTRANSACTIONAMOUNT | decimal | The total amount for a Cash transaction after tax and any adjustments. Relevant for Cash Discount. | |
+| CASHAMOUNTBEFORETAX | decimal | The adjusted amount for a Cash transaction before adding tax. Relevant for Cash Discount. | |
+| CDDESCRIPTIONVPOS | string | The descriptive text set in the merchant configuration. To be displayed on the VPOS payment page. | |
+| CDDESCRIPTIONOSBP | string | The descriptive text set in the merchant config. to be displayed on the OSBP payment page. | |
+| AHNAME | string | ACH Account Holder full name. Returned only when `ECHECK` in `PWMEDIA` and a valid `PWTOKEN` are submitted in the request. | |
+| MACCOUNT | string | Masked Card or Account number. Returned only when a valid `PWTOKEN` is submitted in the request. | |
+| ROUTINGNUMBER | string | U.S. Bank Account routing number. Returned only when `ECHECK` in `PWMEDIA` and a valid `PWTOKEN` are submitted in the request. | |
 | BANKACCTTYPE | string | Type of Bank Account. Returned only when `ECHECK` in `PWMEDIA` and a valid `PWTOKEN` are submitted in the request. | `CHECKING`, `SAVINGS` |
-| EXP_MM | string | Card Expiry month. Returned only when `CC` in `PWMEDIA` and a valid `PWTOKEN` are submitted in the request. |  |
-| EXP_YY | string | Card Expiry year. Returned only when `CC` in `PWMEDIA` and a valid `PWTOKEN` are submitted in the request. |  |
-| FIRSTNAME | string | Account Holder first name. Returned only when a valid `PWTOKEN` is submitted in the request. |  |
-| LASTNAME | string | Account Holder last name. Returned only when a valid `PWTOKEN` is submitted in the request. |  |
+| EXP_MM | string | Card Expiry month. Returned only when `CC` in `PWMEDIA` and a valid `PWTOKEN` are submitted in the request. | |
+| EXP_YY | string | Card Expiry year. Returned only when `CC` in `PWMEDIA` and a valid `PWTOKEN` are submitted in the request. | |
+| FIRSTNAME | string | Account Holder first name. Returned only when a valid `PWTOKEN` is submitted in the request. | |
+| LASTNAME | string | Account Holder last name. Returned only when a valid `PWTOKEN` is submitted in the request. | |
 
-API Create Customer
--------------------
+## API Create Customer
 
 > Request Example
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
     <TRANSACTIONHEADER>
@@ -1159,7 +1153,7 @@ API Create Customer
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>SUCCESS</RESULT>
@@ -1175,25 +1169,24 @@ To create a customer in the Paywire Vault, submit `CREATECUSTOMER` in the `<PWTR
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `CREATECUSTOMER` |
-| COMPANYNAME |  | string | Customer's company name. |  |
-| ADDRESS1 |  | string | Customer's primary address. |  |
-| ADDRESS2 |  | string | Customer's secondary address. |  |
-| CITY |  | string | Customer's city of residence. |  |
-| STATE |  | string | Customer's state of residence. |  |
-| COUNTRY |  | string | Customer's country of residence. |  |
-| ZIP |  | string | Customer's address postal/zip code, See important note on [Zip Codes](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Zip-codes). |  |
-| EMAIL |  | string | Customer's email address. |  |
-| PRIMARYPHONE |  | string | Customer's primary phone number. |  |
-| WORKPHONE |  | string | Customer's work phone number. |  |
-| DESCRIPTION |  | string | Customer description. | `0/100` |
-| EXTCID |  | string | External Customer ID | `0/50` |
+| COMPANYNAME | | string | Customer's company name. | |
+| ADDRESS1 | | string | Customer's primary address. | |
+| ADDRESS2 | | string | Customer's secondary address. | |
+| CITY | | string | Customer's city of residence. | |
+| STATE | | string | Customer's state of residence. | |
+| COUNTRY | | string | Customer's country of residence. | |
+| ZIP | | string | Customer's address postal/zip code, See important note on [Zip Codes](#Zip-codes). | |
+| EMAIL | | string | Customer's email address. | |
+| PRIMARYPHONE | | string | Customer's primary phone number. | |
+| WORKPHONE | | string | Customer's work phone number. | |
+| DESCRIPTION | | string | Customer description. | `0/100` |
+| EXTCID | | string | External Customer ID | `0/50` |
 
-API List Customer Tokens
-------------------------
+## API List Customer Tokens
 
 > Request Example
 
-```
+```xml
 <PAYMENTREQUEST>
     <TRANSACTIONHEADER>
         <PWVERSION>3</PWVERSION>
@@ -1214,7 +1207,7 @@ API List Customer Tokens
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>SUCCESS</RESULT>
@@ -1274,40 +1267,39 @@ To list tokens stored against a customer in the Paywire Vault, submit `GETCUSTOK
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `GETCUSTOKENS` |
-| XOPTION |  | Bool | Show the search result in XML or escaped XML. | Options: `TRUE` or `FALSE` |
-| PWCID |  | string | Identifier for Customer stored in the Paywire Vault. |  |
-| EXTCID |  | string | External Customer ID. |  |
+| XOPTION | | Bool | Show the search result in XML or escaped XML. | Options: `TRUE` or `FALSE` |
+| PWCID | | string | Identifier for Customer stored in the Paywire Vault. | |
+| EXTCID | | string | External Customer ID. | |
 
 ### Response Parameters:
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
-| PWCID | string | Identifier for Customer stored in the Paywire Vault. |  |
-| EXTCID | string | External Customer ID. |  |
-| CUSTOMERNAME | string | Customer's Name. |  |
-| COMPANY | string | Customer's Company Name. |  |
-| EMAIL | string | Customer's email address. |  |
-| PHONE | string | Customer's Phone. |  |
-| ADDRESS | string | Customer's primary address. |  |
-| ADDRESS2 | string | Customer's secondary address. |  |
-| CITY | string | Customer's city of residence. |  |
-| STATE | string | Customer's state or province of residence. |  |
-| ZIP | string | Customer's address postal/zip code, See important note on [Zip Codes](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Zip-codes). |  |
-| NOTES | string | Customer's additional information. |  |
-| PWTOKEN | string | Unique token representing a customer's card or account details stored on the Paywire Gateway. |  |
-| PWMEDIA | string | Defines the payment method. | `CC` `ECHECK` |
+| PWCID | string | Identifier for Customer stored in the Paywire Vault. | |
+| EXTCID | string | External Customer ID. | |
+| CUSTOMERNAME | string | Customer's Name. | |
+| COMPANY | string | Customer's Company Name. | |
+| EMAIL | string | Customer's email address. | |
+| PHONE | string | Customer's Phone. | |
+| ADDRESS | string | Customer's primary address. | |
+| ADDRESS2 | string | Customer's secondary address. | |
+| CITY | string | Customer's city of residence. | |
+| STATE | string | Customer's state or province of residence. | |
+| ZIP | string | Customer's address postal/zip code, See important note on [Zip Codes](#Zip-codes). | |
+| NOTES | string | Customer's additional information. | |
+| PWTOKEN | string | Unique token representing a customer's card or account details stored on the Paywire Gateway. | |
+| PWMEDIA | string | Defines the payment method. | `CC`; `ECHECK` |
 | BANKACCTTYPE | string | Type of Bank Account. Returned only when `ECHECK` in `PWMEDIA` and a valid `PWTOKEN` are submitted in the request. | `CHECKING`, `SAVINGS` |
 | CCTYPE | string | Type of Credit Card. Returned only when `CC` in `PWMEDIA`. | `VISA`, `MC`, `DISC`, `AMEX`, `CUP`, `JCB`, `DINERS` |
-| MACCOUNT | string | Masked account number. |  |
-| EXP_MM | string | Card expiry month. Returned only when `CC` in `PWMEDIA`. |
-| EXP_YY | string | Card expiry year. Returned only when `CC` in `PWMEDIA`. |
+| MACCOUNT | string | Masked account number. | |
+| EXP_MM | string | Card expiry month. Returned only when `CC` in `PWMEDIA`. | |
+| EXP_YY | string | Card expiry year. Returned only when `CC` in `PWMEDIA`. | |
 
-API Store Token
----------------
+## API Store Token
 
 > Request Example for Credit Card:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -1343,7 +1335,7 @@ API Store Token
 
 > Response Example for Credit Card:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -1362,7 +1354,7 @@ API Store Token
 
 > Request Example for ECheck:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -1397,7 +1389,7 @@ API Store Token
 
 > Response Example for ECheck:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -1425,37 +1417,36 @@ In order to store a customer's payment details (card or e-check), submit `STORET
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `STORETOKEN` |
-| PWSALEAMOUNT | ✓ | int/decimal | Set to `0`, otherwise a `SALE` is processed. |  |
-| PWINVOICENUMBER |  | string | The merchants unique invoice number associated with this transaction. |  |
-| COMPANYNAME |  | string | Customer's company name. |  |
+| PWSALEAMOUNT | ✓ | int/decimal | Set to `0`, otherwise a `SALE` is processed. | |
+| PWINVOICENUMBER | | string | The merchants unique invoice number associated with this transaction. | |
+| COMPANYNAME | | string | Customer's company name. | |
 | PWMEDIA | ✓ | string | Defines the payment method. | Fixed options: `CC` and `ECHECK`. |
-| CARDNUMBER | ✓ | int | Card number to be stored. Required only when `CC` is submitted in `PWMEDIA`. |  |
+| CARDNUMBER | ✓ | int | Card number to be stored. Required only when `CC` is submitted in `PWMEDIA`. | |
 | EXP_MM | ✓ | string | Card expiry month. Required only when `CC` is submitted in `PWMEDIA`. | `2/2, >0, <=12` |
 | EXP_YY | ✓ | string | Card expiry year. Required only when `CC` is submitted in `PWMEDIA`. | `2/2` |
-| CVV2 |  | int | Card Verification Value. Can only be required when `CC` is submitted in `PWMEDIA`. Requirement is configurable on a merchant-by-merchant basis. | `3/4` |
-| ROUTINGNUMBER | (✓) | string | Routing number of Bank Account being stored. Required only when `ECHECK` is submitted in `PWMEDIA`. |  |
-| ACCOUNTNUMBER | (✓) | string | Account number of Bank Account being stored. Required only when `ECHECK` is submitted in `PWMEDIA`. |  |
+| CVV2 | | int | Card Verification Value. Can only be required when `CC` is submitted in `PWMEDIA`. Requirement is configurable on a merchant-by-merchant basis. | `3/4` |
+| ROUTINGNUMBER | (✓) | string | Routing number of Bank Account being stored. Required only when `ECHECK` is submitted in `PWMEDIA`. | |
+| ACCOUNTNUMBER | (✓) | string | Account number of Bank Account being stored. Required only when `ECHECK` is submitted in `PWMEDIA`. | |
 | BANKACCTTYPE | (✓) | string | Type of Bank Account to process payment with. Required only when `ECHECK` is submitted in `PWMEDIA`. | `CHECKING`, `SAVINGS` |
-| ADDCUSTOMER |  | bool | Creates a customer in the Paywire Vault associated with the token, and returns a `PWCID` in the response when set to `TRUE`. |  |
-| PWCID |  | string | Paywire Customer Identifier. When submitted, the created token will be associated with this customer. |  |
-| FIRSTNAME |  | string | Account Holder's first name. |  |
-| LASTNAME |  | string | Account Holder's last name. |  |
-| EMAIL |  | string | Account Holder's email address. |  |
-| ADDRESS1 |  | string | Account Holder's primary address. |  |
-| ADDRESS2 |  | string | Account Holder's secondary address. |  |
-| CITY |  | string | Account Holder's city of residence. |  |
-| STATE |  | string | Account Holder's state of residence. Required if configured with [Convenience Fees](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#convenience-fees). |  |
-| COUNTRY |  | string | Account Holder's country of residence. |  |
-| ZIP |  | string | Account Holder's address postal/zip code. See important note on [Zip Codes](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Zip-codes). |  |
-| PRIMARYPHONE |  | string | Account Holder's primary phone number. |  |
-| WORKPHONE |  | string | Account Holder's work phone number. |  |
+| ADDCUSTOMER | | bool | Creates a customer in the Paywire Vault associated with the token, and returns a `PWCID` in the response when set to `TRUE`. | |
+| PWCID | | string | Paywire Customer Identifier. When submitted, the created token will be associated with this customer. | |
+| FIRSTNAME | | string | Account Holder's first name. | |
+| LASTNAME | | string | Account Holder's last name. | |
+| EMAIL | | string | Account Holder's email address. | |
+| ADDRESS1 | | string | Account Holder's primary address. | |
+| ADDRESS2 | | string | Account Holder's secondary address. | |
+| CITY | | string | Account Holder's city of residence. | |
+| STATE | | string | Account Holder's state of residence. Required if configured with [Convenience Fees](#convenience-fees). | |
+| COUNTRY | | string | Account Holder's country of residence. | |
+| ZIP | | string | Account Holder's address postal/zip code. See important note on [Zip Codes](#Zip-codes). | |
+| PRIMARYPHONE | | string | Account Holder's primary phone number. | |
+| WORKPHONE | | string | Account Holder's work phone number. | |
 
-API Token Sale
---------------
+## API Token Sale
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -1480,7 +1471,7 @@ API Token Sale
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -1506,23 +1497,25 @@ API Token Sale
 </PAYMENTRESPONSE>
 ```
 
-To process a `SALE` using a token, simply replace the Card or E-Check payment details with the `<PWTOKEN>` parameter returned by the gateway when storing tokens. The same fields as the [API One-Time-Sale](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-one-time-sale) apply: It must be noted that this customer information can be sent as well to overwrite what has been stored.
+To process a `SALE` using a token, simply replace the Card or E-Check payment details with the `<PWTOKEN>` parameter returned by the gateway when storing tokens. The same fields as the [API One-Time-Sale](#api-one-time-sale) apply: It must be noted that this customer information can be sent as well to overwrite what has been stored.
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
-| PWTOKEN | ✓ | string | Token returned by the Paywire Gateway. |  |
+| PWTOKEN | ✓ | string | Token returned by the Paywire Gateway. | |
 | PWMEDIA | ✓ | string | Defines the payment method. | Fixed options: `CC` and `ECHECK`. |
-| DISABLECF |  | Bool | Overrides applying a Convenience Fee or Cash Discount when set to `TRUE`, if configured. Note that Sales Tax will also be disabled. Default: `FALSE`. | `TRUE` `FALSE` |
-| POSINDICATOR |  | string | Used in conjunction with Token Sales to apply Convenience Fees or Cash Discount for periodic payments handled outside Paywire. Submit this in the `TRANSACTIONHEADER` block. | `C`: Regular Token Sale `I`: First Payment of a Periodic Plan `R`: Subsequent Periodic Payment `T`: Last Payment of a Periodic Plan `P`: Periodic Payment |
-| PWADJAMOUNT |  | decimal | Adjustment amount. Used to set the Convenience Fee amount to be charged for this transaction. Allowed only when submitted with `POSINDICATOR` set to `P`. Submitting amounts larger than that configured for the merchant will be ignored. | `>0` |
-| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#convenience-fees). |  |
+| DISABLECF | | Bool | Overrides applying a Convenience Fee or Cash Discount when set to `TRUE`, if configured. Note that Sales Tax will also be disabled. Default: `FALSE`. | `TRUE`; `FALSE` |
+| POSINDICATOR | | string | Used in conjunction with Token Sales to apply Convenience Fees or Cash Discount for periodic payments handled outside Paywire. Submit this in the `TRANSACTIONHEADER` block. | `C`: Regular Token Sale; `I`: First Payment of a Periodic Plan; `R`: Subsequent Periodic Payment; `T`: Last Payment of a Periodic Plan; `P`: Periodic Payment |
+| PWADJAMOUNT | | decimal | Adjustment amount. Used to set the Convenience Fee amount to be charged for this transaction. Allowed only when submitted with `POSINDICATOR` set to `P`. Submitting amounts larger than that configured for the merchant will be ignored. | `>0` |
+| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](#convenience-fees). | |
+| SKIPACHVERIFY | | Bool | Skip the ACH verification for ECHECK token sale when set to `TRUE` | `TRUE`; `FALSE` |
 
-API Remove Token
-----------------
+> If under a Convenience Fee setup, please also see the section: [Merchant Managed Periodic Billing](#merchant-managed-periodic-billing).
+
+## API Remove Token
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -1545,7 +1538,7 @@ API Remove Token
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -1564,12 +1557,11 @@ To remove a token, submit `REMOVETOKEN` in the `<PWTRANSACTIONTYPE />` parameter
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `REMOVETOKEN` |
 | PWTOKEN | ✓ | string | Token returned by the Paywire Gateway. |  |
 
-API Verification
-----------------
+## API Verification
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -1601,7 +1593,7 @@ API Verification
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -1627,44 +1619,43 @@ A verification transaction will verify the customer's card or bank account befor
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `SALE` |
-| PWSALEAMOUNT | ✓ | int/decimal | Amount of the transaction. |  |
+| PWSALEAMOUNT | ✓ | int/decimal | Amount of the transaction. | |
 | PWMEDIA | ✓ | string | Defines the payment method. | Fixed options: `CC` and `ECHECK`. |
-| CARDNUMBER | ✓ | int | Card number with which to process the payment. Required only when `CC` is submitted in `PWMEDIA`. |  |
+| CARDNUMBER | ✓ | int | Card number with which to process the payment. Required only when `CC` is submitted in `PWMEDIA`. | |
 | EXP_MM | ✓ | string | Card expiry month. Required only when `CC` is submitted in `PWMEDIA`. | `2/2, >0, <=12` |
 | EXP_YY | ✓ | string | Card expiry year. Required only when `CC` is submitted in `PWMEDIA`. | `2/2` |
 | CVV2 | ✓ | int | Card Verification Value. Can only be required when `CC` is submitted in `PWMEDIA`. Requirement is configurable on a merchant-by-merchant basis. | `3/4` |
-| CUSTOMERNAME |  | string | Full name of the customer, possibly different than the Account Holder. |  |
-| FIRSTNAME |  | string | Account Holder's first name. |  |
-| LASTNAME |  | string | Account Holder's last name. |  |
-| ADDRESS1 |  | string | Account Holder's primary address. |  |
-| ZIP |  | string | Account Holder's address postal/zip code. See important note on [Zip Codes](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Zip-codes). |  |
-| EMAIL |  | string | Account Holder's email address. |  |
-| PRIMARYPHONE |  | string | Account Holder's primary phone number. |  |
+| CUSTOMERNAME | | string | Full name of the customer, possibly different than the Account Holder. | |
+| FIRSTNAME | | string | Account Holder's first name. | |
+| LASTNAME | | string | Account Holder's last name. | |
+| ADDRESS1 | | string | Account Holder's primary address. | |
+| ZIP | | string | Account Holder's address postal/zip code. See important note on [Zip Codes](#Zip-codes). | |
+| EMAIL | | string | Account Holder's email address. | |
+| PRIMARYPHONE | | string | Account Holder's primary phone number. | |
 
 ### Response Parameters
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
-| RESULT | string | UnionPay transaction result. |  |
-| BATCHID | int | Batch number. |  |
-| PWCLIENTID | string | Paywire client ID. |  |
-| AUTHCODE | string | Authorization code associated with the transaction. |  |
-| AVSCODE | string | Transaction AVS code result. Refer to the [AVS Codes table](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#avs-codes) |
-| CVVCODE | string | CVV response code. |  |
-| PAYMETH | string | Payment method. |  |
+| RESULT | string | UnionPay transaction result. | |
+| BATCHID | int | Batch number. | |
+| PWCLIENTID | string | Paywire client ID. | |
+| AUTHCODE | string | Authorization code associated with the transaction. | |
+| AVSCODE | string | Transaction AVS code result. Refer to the [AVS Codes table](#avs-codes) | |
+| CVVCODE | string | CVV response code. | |
+| PAYMETH | string | Payment method. | |
 | PWUNIQUEID | int | The Paywire Unique ID returned in the Initialize response. | `3` |
-| AMOUNT | decimal | Payment amount. |  |
-| MACCOUNT | string | Masked credit card number. |  |
-| CCTYPE | string | Credit card type. |  |
-| PWCUSTOMID2 | string | Client custom ID. |  |
+| AMOUNT | decimal | Payment amount. | |
+| MACCOUNT | string | Masked credit card number. | |
+| CCTYPE | string | Credit card type. | |
+| PWCUSTOMID2 | string | Client custom ID. | |
 
-API Split Transaction
----------------------
+## API Split Transaction
 
 > Request Example:
 
-```
-<?xml version="1.0" encoding="UTF-8"?>
+```xml
+  <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
         <PWVERSION>3</PWVERSION>
@@ -1713,7 +1704,7 @@ API Split Transaction
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
       <RESULT>APPROVAL</RESULT>
@@ -1731,29 +1722,25 @@ API Split Transaction
   </PAYMENTRESPONSE>
 ```
 
-Split transaction processing is only valid for qualified merchants.
-
- To process a `SALE` or `CREDIT` with split transactions: Append the `<SPLITDETAILS>` node in addition to the transaction request.
-
- The `<SPLITDETAILS>` node may contain one or more `<SPLITITEM>` nodes. Each `<SPLITITEM>` contains the Split ID and the Split Amount.
-
- The split amount total cannot exceed the original transaction amount. If the split amount total is less than the original transaction amount, the rest of the amount will deposit to the main MID that processed the authorization.
+Split transaction processing is only valid for qualified merchants.  
+To process a `SALE` or `CREDIT` with split transactions: Append the `<SPLITDETAILS>` node in addition to the transaction request.  
+The `<SPLITDETAILS>` node may contain one or more `<SPLITITEM>` nodes. Each `<SPLITITEM>` contains the Split ID and the Split Amount.  
+The split amount total cannot exceed the original transaction amount. If the split amount total is less than the original transaction amount, the rest of the amount will deposit to the main MID that processed the authorization.
 
 ### Request Parameters
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
-| SPLITDETAILS |  | node | Include this node to process split transactions. Should contain one or more `<SPLITITEM>` nodes. | Only one group of `<SPLITDETAILS>` is allowed. |
-| SPLITITEM |  | node | Child node of the `<SPLITDETAILS>` node. | Must contain `<PWSPLITID>` and `<SPLITAMOUNT>`. |
+| SPLITDETAILS | | node | Include this node to process split transactions. Should contain one or more `<SPLITITEM>` nodes. | Only one group of `<SPLITDETAILS>` is allowed. |
+| SPLITITEM | | node | Child node of the `<SPLITDETAILS>` node. | Must contain `<PWSPLITID>` and `<SPLITAMOUNT>`. |
 | PWSPLITID | ✓ | string | Parameter of `<SPLITITEM>`. The split ID of the ghost MID. | Must be a valid split ID that is associated with the current merchant. |
 | SPLITAMOUNT | ✓ | decimal | Parameter of `<SPLITITEM>`. The split amount for the corresponding ghost MID. | Split amount total should be less than or equal to the original transaction amount. |
 
-API UnionPay
-------------
+## API UnionPay
 
 > Initialize Credit Card Transaction Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -1782,7 +1769,7 @@ API UnionPay
 
 > Initialize Credit Card Transaction Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
       <RESULT>APPROVAL</RESULT>
@@ -1803,7 +1790,7 @@ API UnionPay
 
 > Finalize Credit Card Transaction Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -1825,7 +1812,7 @@ API UnionPay
 
 > Finalize Credit Card Transaction Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
     <PAYMENTRESPONSE>
         <RESULT>APPROVAL</RESULT>
@@ -1847,7 +1834,7 @@ API UnionPay
 
 > Initialize Debit Card Transaction Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -1876,7 +1863,7 @@ API UnionPay
 
 > Initialize Debit Card Transaction Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
       <RESULT>APPROVAL</RESULT>
@@ -1897,7 +1884,7 @@ API UnionPay
 
 > Finalize Debit Card Request Transaction Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -1917,7 +1904,7 @@ API UnionPay
 
 > Finalize Debit Card Transaction Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
       <RESULT>APPROVAL</RESULT>
@@ -1939,12 +1926,10 @@ API UnionPay
 ```
 
 > Non-Secure Plus Token Sale Request Example:
-> 
->  Use the Token and PWUNIQUEID from the above finalize transaction response
-> 
->  Debit card is not allowed to process Non-SecurePlus payments. Union Pay will return decline in prod for debit cards.
+> Use the Token and PWUNIQUEID from the above finalize transaction response
+> Debit card is not allowed to process Non-SecurePlus payments. Union Pay will return decline in prod for debit cards.
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -1968,7 +1953,7 @@ API UnionPay
 
 > Non-Secure Plus Token Sale Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
       <RESULT>APPROVAL</RESULT>
@@ -2002,39 +1987,39 @@ UnionPay also supports two other transaction types: VOID and CREDIT for voiding 
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `INITIALIZE` |
-| PWSALEAMOUNT | ✓ | int/decimal | Set to `0`, otherwise a `SALE` is processed. |  |
-| PWINVOICENUMBER |  | string | The merchant's unique invoice number associated with this transaction. |  |
-| CARDNUMBER | ✓ | int | Credit card number. |  |
+| PWSALEAMOUNT | ✓ | int/decimal | Set to `0`, otherwise a `SALE` is processed. | |
+| PWINVOICENUMBER | | string | The merchant's unique invoice number associated with this transaction. | |
+| CARDNUMBER | ✓ | int | Credit card number. | |
 | EXP_MM | ✓ | string | Card expiry month. | `2/2, >0, <=12` |
 | EXP_YY | ✓ | string | Card expiry year. | `2/2` |
-| PRIMARYPHONE | ✓ | string | Cell phone number to send SMS code. |  |
-| FIRSTNAME |  | string | Account Holder's first name. |  |
-| LASTNAME |  | string | Account Holder's last name. |  |
-| ADDRESS1 |  | string | Account Holder's primary address. |  |
-| ADDRESS2 |  | string | Account Holder's secondary address. |  |
-| CITY |  | string | Account Holder's city of residence. |  |
-| STATE |  | string | Account Holder's state or province of residence. |  |
-| COUNTRY |  | string | Account Holder's country of residence. |  |
-| ZIP |  | string | Account Holder's address postal/zip code. See important note on [Zip Codes](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Zip-codes). |  |
-| EMAIL |  | string | Account Holder's email address. |  |
+| PRIMARYPHONE | ✓ | string | Cell phone number to send SMS code. | |
+| FIRSTNAME | | string | Account Holder's first name. | |
+| LASTNAME | | string | Account Holder's last name. | |
+| ADDRESS1 | | string | Account Holder's primary address. | |
+| ADDRESS2 | | string | Account Holder's secondary address. | |
+| CITY | | string | Account Holder's city of residence. | |
+| STATE | | string | Account Holder's state or province of residence. | |
+| COUNTRY | | string | Account Holder's country of residence. | |
+| ZIP | | string | Account Holder's address postal/zip code. See important note on [Zip Codes](#Zip-codes). | |
+| EMAIL | | string | Account Holder's email address. | |
 
 ### Initialize Response Parameters
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
-| RESULT | string | UnionPay transaction result. |  |
-| BATCHID | int | Batch number. |  |
-| PWCLIENTID | string | Paywire client ID. |  |
-| PAYMETH | string | Payment method. |  |
+| RESULT | string | UnionPay transaction result. | |
+| BATCHID | int | Batch number. | |
+| PWCLIENTID | string | Paywire client ID. | |
+| PAYMETH | string | Payment method. | |
 | PWUNIQUEID | int | The Paywire Unique ID returned in the Initialize response. | `3` |
-| AHNAME | string | The account holder's name that was supplied. |  |
-| AMOUNT | decimal | Payment amount. |  |
-| MACCOUNT | string | Masked credit card number. |  |
-| CCTYPE | string | Credit card type. |  |
-| PWCUSTOMID2 | string | Client custom ID. |  |
-| PWINVOICENUMBER | string | Client custom invoice number. |  |
-| PWINVOICENUMBER | string | Client custom invoice number. |  |
-| ISDEBIT | Bool | Indicate if the card is a debit or credit card. | `TRUE`/`FALSE` |  |
+| AHNAME | string | The account holder's name that was supplied. | |
+| AMOUNT | decimal | Payment amount. | |
+| MACCOUNT | string | Masked credit card number. | |
+| CCTYPE | string | Credit card type. | |
+| PWCUSTOMID2 | string | Client custom ID. | |
+| PWINVOICENUMBER | string | Client custom invoice number. | |
+| PWINVOICENUMBER | string | Client custom invoice number. | |
+| ISDEBIT | Bool | Indicate if the card is a debit or credit card. | `TRUE`/`FALSE` |
 | CURRENCY | string | Set the transaction currency. | `USD`/`CNY`/`EUR` |
 
 ### Finalize Request Parameters
@@ -2042,7 +2027,7 @@ UnionPay also supports two other transaction types: VOID and CREDIT for voiding 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
-| PWINVOICENUMBER |  | string | Client custom invoice number. |  |
+| PWINVOICENUMBER | | string | Client custom invoice number. | |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `FINALIZE` |
 | PWUNIQUEID | ✓ | int | The Paywire Unique ID returned in the Initialize response. | `3` |
 | SECURECODE | ✓ | int | The SMS code returned in the Initialize response. | `3` |
@@ -2052,44 +2037,37 @@ UnionPay also supports two other transaction types: VOID and CREDIT for voiding 
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
-| RESULT | string | UnionPay transaction result. |  |
-| BATCHID | int | Batch number. |  |
-| PWCLIENTID | string | Paywire client ID. |  |
-| AUTHCODE | string | Authorization code associated with the transaction. |  |
-| CVVCODE | string | CVV response code. |  |
-| PAYMETH | string | Payment method. |  |
+| RESULT | string | UnionPay transaction result. | |
+| BATCHID | int | Batch number. | |
+| PWCLIENTID | string | Paywire client ID. | |
+| AUTHCODE | string | Authorization code associated with the transaction. | |
+| CVVCODE | string | CVV response code. | |
+| PAYMETH | string | Payment method. | |
 | PWUNIQUEID | int | The Paywire Unique ID returned in the Initialize response. | `3` |
-| AHNAME | string | The account holder's name that was supplied. |  |
-| AMOUNT | decimal | Payment amount. |  |
-| MACCOUNT | string | Masked credit card number. |  |
-| CCTYPE | string | Credit card type. |  |
-| PWTOKEN | string | Token returned by the Paywire Gateway. |  |
-| PWCUSTOMID2 | string | Client custom ID. |  |
-| PWINVOICENUMBER | string | Client custom invoice number. |  |
+| AHNAME | string | The account holder's name that was supplied. | |
+| AMOUNT | decimal | Payment amount. | |
+| MACCOUNT | string | Masked credit card number. | |
+| CCTYPE | string | Credit card type. | |
+| PWTOKEN | string | Token returned by the Paywire Gateway. | |
+| PWCUSTOMID2 | string | Client custom ID. | |
+| PWINVOICENUMBER | string | Client custom invoice number. | |
 | CURRENCY | string | Set the transaction currency. | `USD`/`CNY`/`EUR` |
 
 UnionPay Test Cards:
 
-Credit: 
+Credit:  
+6222821234560017 , Phone Number: 86-13012345678  
+Debit:  
+6250946000000016 , Phone Number: 852-11112222  
+Exp: 12/33  
+CVV: 123  
+SMS Code: 111111
 
- 6222821234560017 , Phone Number: 86-13012345678 
-
- Debit:
-
- 6250946000000016 , Phone Number: 852-11112222 
-
- Exp: 12/33 
-
- CVV: 123 
-
- SMS Code: 111111
-
-API Brazil
-----------
+## API Brazil
 
 > Brazil Credit Card Sale Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -2150,7 +2128,7 @@ API Brazil
 
 > Brazil Credit Card Sale Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
       <PAYMENTRESPONSE>
           <RESULT>APPROVAL</RESULT>
@@ -2170,7 +2148,7 @@ API Brazil
 
 > Brazil Boleto Sale Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -2204,7 +2182,7 @@ API Brazil
 
 > Brazil Boleto Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
       <RESULT>APPROVAL</RESULT>
@@ -2225,7 +2203,7 @@ API Brazil
 
 > Brazil Boleto Split Mode - Step 1 - Get Boleto Cost Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
     <PAYMENTREQUEST>
        <TRANSACTIONHEADER>
@@ -2241,7 +2219,7 @@ API Brazil
 
 > Brazil Boleto Split Mode - Step 1 - Boleto Cost Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
       <RESULT>APPROVAL</RESULT>
@@ -2254,7 +2232,7 @@ API Brazil
 
 > Brazil Boleto Split Mode - Step 2 - Send Boleto Split Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -2298,7 +2276,7 @@ API Brazil
 
 > Brazil Boleto Split Mode - Step 2 - Get Boleto Split Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
       <RESULT>APPROVAL</RESULT>
@@ -2327,29 +2305,29 @@ Probably the most important field associated with Brazil processing for all paym
 
 Below are some test CPF account numbers:
 
-*   023.472.201-01
-*   242.189.959-15
-*   843.345.449-83
-*   885.870.260-38
+- 023.472.201-01
+- 242.189.959-15
+- 843.345.449-83
+- 885.870.260-38
 
 ### Brazil Credit Sale Parameters
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
-| CUSTOMER | ✓ | Object | This is the existing customer data group same with all other payment types. |  |
-| TOTALINSTALLMENTS |  | Int | The number of installments when the payment is initiated by the merchant. | Must greater than 0 if this tag exists. |
-| SECUREDATA | ✓ | object | This group is used to verify customer identity for fraud prevention. |  |
+| CUSTOMER | ✓ | Object | This is the existing customer data group same with all other payment types. | |
+| TOTALINSTALLMENTS | | Int | The number of installments when the payment is initiated by the merchant. | Must greater than 0 if this tag exists. |
+| SECUREDATA | ✓ | object | This group is used to verify customer identity for fraud prevention. | |
 | CUSTOMERIP | ✓ | string | The IP address of the customer. | Must be a valid IPv4 address in the current version. |
 | SELLERCHANNEL | ✓ | enum | The sale channel of the transaction. | `Call Center`: purchases made over the phone. `Web`: purchases made by web. `Portal`: purchases from web portals. `Quiosque`: purchases from retail stores. `Movel`: purchases made by mobile devices. |
-| PRODUCTSCATEGORY | ✓ | enum | The product category. | `Animais e Bichos de Estimação`: Pets `Roupas e Acessórios`: Clothing and Accessories `Negócios e Indústria`: Business and Industry `Câmeras e Óticas`: Cameras and Optics `Eletrônicos`: Eletronics `Comidas, Bebidas e Cigarro`: Food, Drinks and Cigars `Móveis`: Furniture `Ferramentas`: Tools `Saúde e Beleza`: Health and Beauty `Casa e Jardim`: House and Garden `Malas e Bagagens`: Bags and Luggage’s `Adulto`: Adult `Armas e Munição`: Weapons and Ammunition `Materiais de Escritório`: Office Supplies `Religião e Cerimoniais`: Religion and Ceremonial `Software`: Software `Equipamentos de Esporte`: Sports Equipment `Brinquedos e Jogos`: Toys and Games `Veículos e Peças`: and Parts `Livros`: Books `DVDs e Vídeos`: DVDs and Videos `Revistas e Jornais`: Magazines and Newspapers `Música`: Music `Outras Categorias Não Especificada`: Others Categories Not specified |
-| GENDER | ✓ | enum | Customer gender | `M`: Male `F`: Female |
+| PRODUCTSCATEGORY | ✓ | enum | The product category. | `Animais e Bichos de Estimação`: Pets; `Roupas e Acessórios`: Clothing and Accessories; `Negócios e Indústria`: Business and Industry; `Câmeras e Óticas`: Cameras and Optics; `Eletrônicos`: Eletronics; `Comidas, Bebidas e Cigarro`: Food, Drinks and Cigars; `Móveis`: Furniture; `Ferramentas`: Tools; `Saúde e Beleza`: Health and Beauty; `Casa e Jardim`: House and Garden; `Malas e Bagagens`: Bags and Luggage’s; `Adulto`: Adult; `Armas e Munição`: Weapons and Ammunition; `Materiais de Escritório`: Office Supplies; `Religião e Cerimoniais`: Religion and Ceremonial; `Software`: Software; `Equipamentos de Esporte`: Sports Equipment; `Brinquedos e Jogos`: Toys and Games; `Veículos e Peças`: and Parts; `Livros`: Books; `DVDs e Vídeos`: DVDs and Videos; `Revistas e Jornais`: Magazines and Newspapers; `Música`: Music; `Outras Categorias Não Especificada`: Others Categories Not specified |
+| GENDER | ✓ | enum | Customer gender | `M`: Male; `F`: Female |
 | CUSTOMERLOGIN | ✓ | string | The customer's login username from the merchant's payment system. | Length 1 ~ 100 |
 | CUSTOMERNAME | ✓ | string | The customer's full name. | Length 1 ~ 34 |
 | DOCUMENTTYPE | ✓ | enum | The document type. | CPF or CNPJ |
 | DOCUMENT | ✓ | string | The document number. | Length 11~14 |
 | BIRTHDATE | ✓ | string | The customer's birth date. | Date format: `YYYY-MM-DD` |
 | FINGERPRINT | ✓ | string | The information to identify the customer device, generated by integrating with the 3rd party fraud prevention systems. | Length 1 ~ 100 |
-| BILLINGINFO | ✓ | object | The billing info of the customer. |  |
+| BILLINGINFO | ✓ | object | The billing info of the customer. | |
 | BILLINGDDD | ✓ | string | The 2-digit Brazil area code for the phone number. | Always 2 digits, 00 is not accepted. |
 | BILLINGPHONE | ✓ | string | The billing phone number. | Length 8 ~ 11 |
 | BILLINGSTREET | ✓ | string | The billing address street. | Length 1 ~ 70 |
@@ -2359,9 +2337,9 @@ Below are some test CPF account numbers:
 | BILLINGSTATE | ✓ | string | The billing address state/district. | 2 digit state code, for example, SP (São Paulo). |
 | BILLINGZIPCODE | ✓ | string | The billing address zip code. | 8 digit zip code, only numbers accepted. |
 | BILLINGCOUNTRY | ✓ | string | The billing address country | Length 1 ~ 35 |
-| SHIPPINGINFO |  | object | The shipping info of the customer, if not applicable, the entire SHIPPINGINFO group should not appear in the request message. If SHIPPINGINFO is attached in the request, all data elements are required. |  |
+| SHIPPINGINFO | | object | The shipping info of the customer, if not applicable, the entire SHIPPINGINFO group should not appear in the request message. If SHIPPINGINFO is attached in the request, all data elements are required. | |
 | SHIPPINGNAME | ✓ | string | The recipient's name. | Length 1 ~ 34 |
-| SHIPPINGMETHOD | ✓ | enum | The shipping method. | `SameDay`: delivery at the same day `NextDay`:delivery at the next day `TwoDay`: delivery in 2 days `ThreeDay`: delivery in 3 days `LowCost`: Low cost delivery `Pickup`: receive in the store `Other`: other `None`: services or signature |
+| SHIPPINGMETHOD | ✓ | enum | The shipping method. | `SameDay`: delivery at the same day; `NextDay`:delivery at the next day; `TwoDay`: delivery in 2 days; `ThreeDay`: delivery in 3 days; `LowCost`: Low cost delivery; `Pickup`: receive in the store; `Other`: other; `None`: services or signature |
 | SHIPPINGDDD | ✓ | string | The 2-digit Brazil area code for the phone number. | Always 2 digits, 00 is not accepted. |
 | SHIPPINGPHONE | ✓ | string | The shipping phone number. | Length 8 ~ 11 |
 | SHIPPINGSTREET | ✓ | string | The shipping address street. | Length 1 ~ 70 |
@@ -2371,83 +2349,82 @@ Below are some test CPF account numbers:
 | SHIPPINGSTATE | ✓ | string | The shipping address state/district. | 2 digit state code, for example, SP (São Paulo). |
 | SHIPPINGZIPCODE | ✓ | string | The shipping address zip code. | 8 digit zip code, only numbers accepted. |
 | SHIPPINGCOUNTRY | ✓ | string | The shipping address country. | Length 1 ~ 35 |
-| PRODUCTLIST | ✓ | object | The product details, can contain multiple PRODUCT items in the list. |  |
-| PRODUCT | ✓ | object | The product item object. |  |
+| PRODUCTLIST | ✓ | object | The product details, can contain multiple PRODUCT items in the list. | |
+| PRODUCT | ✓ | object | The product item object. | |
 | PRODUCTNAME | ✓ | string | The product name. | Length 4 ~ 100 |
 | PRODUCTPRICE | ✓ | decimal | The product unit price. | For example: 10.00 |
-| PRODUCTQTY | ✓ | decimal | The product quantity. |  |
+| PRODUCTQTY | ✓ | decimal | The product quantity. | |
 | PRODUCTCODE | ✓ | string | The product code or SKU. | Length 1 ~ 100 |
 
 ### Boleto-Specific Request Parameters
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
-| BR_EXPDATE | ✓ | string | Last date that this document could be accepted by the bank system: Format: yyyy-MM-dd. |  |
-| BR_CALLBACKURL | ✓ | string | Call back URL from the merchant. |  |
-| BR_INSTRUCTIONS | ✓ | string | Instructions for the bank and customer to be included in the bank slip. |  |
-| BR_EMAIL | ✓ | string | Email for sending the bank slip. |  |
-| BR_CUSTOMERNAME | ✓ | string | Credit card number. |  |
-| BR_DOCUMENT | ✓ | string | Document number. For Brazilians, the expected document will be C.P.F. or CNPJ - Data format can be 023.472.201-01 or 02347220101. |  |
-| BR_ADDRESS_STREET | ✓ | string |  |  |
-| BR_ADDRESS_NUMBER | ✓ | string |  |  |
-| BR_ADDRESS_COMPLEMENT | ✓ | string |  |  |
-| BR_ADDRESS_ZIPCODE | ✓ | string |  |  |
-| BR_ADDRESS_NEIGHBORHOOD | ✓ | string |  |  |
-| BR_ADDRESS_CITY | ✓ | string |  |  |
-| BR_ADDRESS_STATE | ✓ | string |  |  |
-| BR_ADDRESS_COUNTRY | ✓ | string |  |  |
-| BR_SPLITMODE | ✓ | string |  |  |
-| BR_SPLITS |  | string |  |  |
-| BR_SPLIT_ITEM |  | string |  |  |
-| BR_SPLITS_DOCUMENT |  | string |  |  |
-| BR_SPLITS_VALUE |  | decimal |  |  |
+| BR_EXPDATE | ✓ | string | Last date that this document could be accepted by the bank system: Format: yyyy-MM-dd. | |
+| BR_CALLBACKURL | ✓ | string | Call back URL from the merchant. | |
+| BR_INSTRUCTIONS | ✓ | string | Instructions for the bank and customer to be included in the bank slip. | |
+| BR_EMAIL | ✓ | string | Email for sending the bank slip. | |
+| BR_CUSTOMERNAME | ✓ | string | Credit card number. | |
+| BR_DOCUMENT | ✓ | string | Document number. For Brazilians, the expected document will be C.P.F. or CNPJ - Data format can be 023.472.201-01 or 02347220101. | |
+| BR_ADDRESS_STREET | ✓ | string | | |
+| BR_ADDRESS_NUMBER | ✓ | string | | |
+| BR_ADDRESS_COMPLEMENT | ✓ | string | | |
+| BR_ADDRESS_ZIPCODE | ✓ | string | | |
+| BR_ADDRESS_NEIGHBORHOOD | ✓ | string | | |
+| BR_ADDRESS_CITY | ✓ | string | | |
+| BR_ADDRESS_STATE | ✓ | string | | |
+| BR_ADDRESS_COUNTRY | ✓ | string | | |
+| BR_SPLITMODE | ✓ | string | | |
+| BR_SPLITS | | string | | |
+| BR_SPLIT_ITEM | | string | | |
+| BR_SPLITS_DOCUMENT | | string | | |
+| BR_SPLITS_VALUE | | decimal | | |
 
 ### Boleto-Specific Response Parameters
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
-| BR_BARCODE | String | Barcode string. |  |  |
-| BR_DIGITABLELINE | String | Digitable line. |  |  |
-| BR_URL | String | Boleto download URL. |  |  |
+| BR_BARCODE | String | Barcode string. | |
+| BR_DIGITABLELINE | String | Digitable line. | |
+| BR_URL | String | Boleto download URL. | |
 
 ### Boleto Split Mode Request Parameters
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
-| BR_EXPDATE | ✓ | string | Last date that this document could be accepted by the bank system, format: yyyy-MM-dd. |  |
-| BR_CALLBACKURL | ✓ | string | Call back URL from the merchant. |  |
-| BR_INSTRUCTIONS | ✓ | string | Instructions for the bank and customer to be included in the bank slip. |  |
-| BR_EMAIL | ✓ | string | Email for sending the bank slip. |  |
-| BR_CUSTOMERNAME | ✓ | string | Credit card number. |  |
-| BR_DOCUMENT | ✓ | string | Document number. For Brazilians, the expected document will be C.P.F. or CNPJ - Data format can be 023.472.201-01 or 02347220101. |  |
-| BR_ADDRESS_STREET | ✓ | string |  |  |
-| BR_ADDRESS_NUMBER | ✓ | string |  |  |
-| BR_ADDRESS_COMPLEMENT | ✓ | string |  |  |
-| BR_ADDRESS_ZIPCODE | ✓ | string |  |  |
-| BR_ADDRESS_NEIGHBORHOOD | ✓ | string |  |  |
-| BR_ADDRESS_CITY | ✓ | string |  |  |
-| BR_ADDRESS_STATE | ✓ | string |  |  |
-| BR_ADDRESS_COUNTRY | ✓ | string |  |  |
-| BR_SPLITMODE | ✓ | string |  |  |
-| BR_SPLITS |  | string |  |  |
-| BR_SPLIT_ITEM |  | string |  |  |
-| BR_SPLITS_DOCUMENT |  | string |  |  |
-| BR_SPLITS_VALUE |  | decimal |  |  |
+| BR_EXPDATE | ✓ | string | Last date that this document could be accepted by the bank system, format: yyyy-MM-dd. | |
+| BR_CALLBACKURL | ✓ | string | Call back URL from the merchant. | |
+| BR_INSTRUCTIONS | ✓ | string | Instructions for the bank and customer to be included in the bank slip. | |
+| BR_EMAIL | ✓ | string | Email for sending the bank slip. | |
+| BR_CUSTOMERNAME | ✓ | string | Credit card number. | |
+| BR_DOCUMENT | ✓ | string | Document number. For Brazilians, the expected document will be C.P.F. or CNPJ - Data format can be 023.472.201-01 or 02347220101. | |
+| BR_ADDRESS_STREET | ✓ | string | | |
+| BR_ADDRESS_NUMBER | ✓ | string | | |
+| BR_ADDRESS_COMPLEMENT | ✓ | string | | |
+| BR_ADDRESS_ZIPCODE | ✓ | string | | |
+| BR_ADDRESS_NEIGHBORHOOD | ✓ | string | | |
+| BR_ADDRESS_CITY | ✓ | string | | |
+| BR_ADDRESS_STATE | ✓ | string | | |
+| BR_ADDRESS_COUNTRY | ✓ | string | | |
+| BR_SPLITMODE | ✓ | string | | |
+| BR_SPLITS | | string | | |
+| BR_SPLIT_ITEM | | string | | |
+| BR_SPLITS_DOCUMENT | | string | | |
+| BR_SPLITS_VALUE | | decimal | | |
 
 ### Boleto Split Mode Response Parameters
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
-| BR_BARCODE | string | Barcode string. |  |  |
-| BR_DIGITABLELINE | string | Digitable line. |  |  |
-| BR_URL | string | Boleto download URL. |  |  |
+| BR_BARCODE | string | Barcode string. | |
+| BR_DIGITABLELINE | string | Digitable line. | |
+| BR_URL | string | Boleto download URL. | |
 
-API Batch Inquiry
------------------
+## API Batch Inquiry
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -2465,7 +2442,7 @@ API Batch Inquiry
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>SUCCESS</RESULT>
@@ -2489,12 +2466,11 @@ To get information on the open batch, submit `BATCHINQUIRY` in the `<PWTRANSACTI
 | --- | --- | --- | --- | --- |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `BATCHINQUIRY` |
 
-API Close Batch
----------------
+## API Close Batch
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -2511,7 +2487,7 @@ API Close Batch
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>SUCCESS</RESULT>
@@ -2536,14 +2512,15 @@ To close an open batch for settlement, submit `CLOSE` in the `<PWTRANSACTIONTYPE
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `CLOSE` |
 
-API Search Transactions
------------------------
+## API Search Transactions
+
+> Paywire gateway supports multiple methods for searching transactions. Please email [integrations@payscout.com](mailto:integrations@payscout.com) to consult with your integration specialist for the best approach for your particular need; they will supply the appropriate documentation.
 
 ### Request Parameters
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -2576,23 +2553,23 @@ To search transactions within the gateway, submit `SEARCHTRANS` in the `<PWTRANS
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `SEARCHTRANS` |
-| XOPTION |  | Bool | Show the search result in XML or escaped XML. | Options: `TRUE` or `FALSE` |
-| COND_DATEFROM |  | DateTime | Search date range from. | Date Format `yyyy-mm-dd HH:MM`. |
-| COND_DATETO |  | DateTime | Search date range to. * The time range must be limited within one month, otherwise system will only pull 100 records. | Date Format `yyyy-mm-dd HH:MM`. |
-| COND_PWCID |  | string | Paywire Customer Identifier. When submitted, the created token will be associated with this customer. |
-| COND_PWCUSTOMID2 |  | string | Processor-specific transaction unique identifier. Not always applicable. |
-| COND_USERNAME |  | String | Search by the USERNAME initiating the transaction. |  |
-| COND_UNIQUEID |  | int | Search by transaction Unique ID returned by the gateway. |  |
-| COND_BATCHID |  | string | Search by Batch ID returned by the gateway. |  |
-| COND_TRANSAMT |  | int/decimal | Search by transaction amount. |  |
-| COND_TRANSTYPE |  | string | Search by transaction type. | Fixed options: `ALL`, `SALE`, `CREDIT`, `VOID` |
-| COND_RESULT |  | string | Search by transaction result returned by the gateway. | See [Transaction Result values](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#transaction-result-values). |
-| COND_CARDTYPE |  | string | Search by the card type used for the transaction. | Fixed options: `ALL`, `VISA`, `MC`, `DISC`, `AMEX`, `ACH`, `REMOTE` |
-| COND_LASTFOUR |  | int | Search by the last four digits of the account or card used in the transaction searched. | `4/4` |
-| COND_CUSTOMERID |  | string | Search by the Paywire customer identifier returned when creating a token. |  |
-| COND_RECURRINGID |  | int | Search by the periodic identifier returned when creating a periodic plan. |  |
-| COND_PWINVOICENUMBER |  | string | Search by the merchant-submitted or Paywire-generated unique invoice number associated with the transaction. | `0/20`, Alphanumeric |
-| COND_PWCUSTOMID1 |  | string | Search by the custom third-party identifier associated with the transaction. |  |
+| XOPTION | | Bool | Show the search result in XML or escaped XML. | Options: `TRUE` or `FALSE` |
+| COND_DATEFROM | | DateTime | Search date range from. | Date Format `yyyy-mm-dd HH:MM`. |
+| COND_DATETO | | DateTime | Search date range to. * The time range must be limited within one month, otherwise system will only pull 100 records. | Date Format `yyyy-mm-dd HH:MM`. |
+| COND_PWCID | | string | Paywire Customer Identifier. When submitted, the created token will be associated with this customer. | |
+| COND_PWCUSTOMID2 | | string | Processor-specific transaction unique identifier. Not always applicable. | |
+| COND_USERNAME | | String | Search by the USERNAME initiating the transaction. | |
+| COND_UNIQUEID | | int | Search by transaction Unique ID returned by the gateway. | |
+| COND_BATCHID | | string | Search by Batch ID returned by the gateway. | |
+| COND_TRANSAMT | | int/decimal | Search by transaction amount. | |
+| COND_TRANSTYPE | | string | Search by transaction type. | Fixed options: `ALL`, `SALE`, `CREDIT`, `VOID` |
+| COND_RESULT | | string | Search by transaction result returned by the gateway. | See [Transaction Result values](#transaction-result-values). |
+| COND_CARDTYPE | | string | Search by the card type used for the transaction. | Fixed options: `ALL`, `VISA`, `MC`, `DISC`, `AMEX`, `ACH`, `REMOTE` |
+| COND_LASTFOUR | | int | Search by the last four digits of the account or card used in the transaction searched. | `4/4` |
+| COND_CUSTOMERID | | string | Search by the Paywire customer identifier returned when creating a token. | |
+| COND_RECURRINGID | | int | Search by the periodic identifier returned when creating a periodic plan. | |
+| COND_PWINVOICENUMBER | | string | Search by the merchant-submitted or Paywire-generated unique invoice number associated with the transaction. | `0/20`, Alphanumeric |
+| COND_PWCUSTOMID1 | | string | Search by the custom third-party identifier associated with the transaction. | |
 
 #### Transaction Result values
 
@@ -2615,7 +2592,7 @@ To search transactions within the gateway, submit `SEARCHTRANS` in the `<PWTRANS
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>SUCCESS</RESULT>
@@ -2673,40 +2650,191 @@ The gateway will return the following parameters in the XML response:
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
-| PWUID | int | Unique transaction ID associated with the transaction(s) being searched. |  |
-| BATCHID | int | Unique identifier for the batch containing the transaction(s) being searched. |  |
-| ORGTRANSID | string | Relevant only for `VOID` and `CREDIT` results - the original unique transaction ID of a referenced transaction. |  |
-| TRANSTYPE | string | The type of transaction(s) being searched. | See [API Transaction Types](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-transaction-types) |
-| CARDTYPE | string | The type of card the transaction(s) being searched were processed with. |  |
-| CARDNUM | int | Last four digits of the card or account number used to complete the transaction(s) being searched. |  |
-| TRANSAMOUNT | decimal | Amount of transaction(s) being searched. |  |
-| ADJAMOUNT | decimal | Adjustment amount of transaction. |  |
-| TIPAMOUNT | decimal | Tip amount of transaction. |  |
-| TAXAMOUNT | decimal | Tax amount of transaction. |  |
-| CREDITAMOUNT | decimal | Relevant only for refunded transactions: the amount credited back to the customer. |  |
-| DESCRIPTION | string | Transaction custom description message. |  |
-| AUTHCODE | string | Authorization code associated with the Authorization transaction. |  |
-| RESULT | string | Status for the transaction. | See [Transaction Result values](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#transaction-result-values). |
-| RESPONSETEXT | string | Response Text of the Transaction. |  |
-| NAME | string | Account holder full name. |  |
-| CUSTOMERID | string | Paywire customer identifier associated with a token. |  |
-| RECURRINGID | int | Periodic identifier of a periodic plan that a transaction forms part of. |  |
-| TRANSTIME | DateTime | Timestamp of the transaction. |  |
-| PWINVOICENUMBER | string | Merchant’s unique invoice number to be associated with this transaction. If not submitted, this will be generated by the gateway and returned in the XML response. |  |
-| PWCUSTOMID1 | string | Custom third-party id to be associated with this transaction. |  |
-| PWCUSTOMID2 | string | Processor-specific transaction unique identifier. Not always applicable. |  |
-| PWCUSTOMID3 | string | Processor-specific ACH transaction split-fee _paydetail_ identifier. Not always applicable. |  |
-| POSINDICATOR | string | Used in conjunction with Token Sales to apply Convenience Fees or Cash Discount for periodic payments handled outside Paywire. | `C`: Regular Token Sale `I`: First Payment of a Periodic Plan `R`: Subsequent Periodic Payment `T`: Last Payment of a Periodic Plan |
+| PWUID | int | Unique transaction ID associated with the transaction(s) being searched. | |
+| BATCHID | int | Unique identifier for the batch containing the transaction(s) being searched. | |
+| ORGTRANSID | string | Relevant only for `VOID` and `CREDIT` results - the original unique transaction ID of a referenced transaction. | |
+| TRANSTYPE | string | The type of transaction(s) being searched. | See [API Transaction Types](#api-transaction-types) |
+| CARDTYPE | string | The type of card the transaction(s) being searched were processed with. | |
+| CARDNUM | int | Last four digits of the card or account number used to complete the transaction(s) being searched. | |
+| TRANSAMOUNT | decimal | Amount of transaction(s) being searched. | |
+| ADJAMOUNT | decimal | Adjustment amount of transaction. | |
+| TIPAMOUNT | decimal | Tip amount of transaction. | |
+| TAXAMOUNT | decimal | Tax amount of transaction. | |
+| CREDITAMOUNT | decimal | Relevant only for refunded transactions: the amount credited back to the customer. | |
+| DESCRIPTION | string | Transaction custom description message. | |
+| AUTHCODE | string | Authorization code associated with the Authorization transaction. | |
+| RESULT | string | Status for the transaction. | See [Transaction Result values](#transaction-result-values). |
+| RESPONSETEXT | string | Response Text of the Transaction. | |
+| NAME | string | Account holder full name. | |
+| CUSTOMERID | string | Paywire customer identifier associated with a token. | |
+| RECURRINGID | int | Periodic identifier of a periodic plan that a transaction forms part of. | |
+| TRANSTIME | DateTime | Timestamp of the transaction. | |
+| PWINVOICENUMBER | string | Merchant’s unique invoice number to be associated with this transaction. If not submitted, this will be generated by the gateway and returned in the XML response. | |
+| PWCUSTOMID1 | string | Custom third-party id to be associated with this transaction. | |
+| PWCUSTOMID2 | string | Processor-specific transaction unique identifier. Not always applicable. | |
+| PWCUSTOMID3 | string | Processor-specific ACH transaction split-fee *paydetail* identifier. Not always applicable. | |
+| POSINDICATOR | string | Used in conjunction with Token Sales to apply Convenience Fees or Cash Discount for periodic payments handled outside Paywire. | `C`: Regular Token Sale; `I`: First Payment of a Periodic Plan; `R`: Subsequent Periodic Payment; `T`: Last Payment of a Periodic Plan |
 | SETTLEMENTDATE | Date | Transaction settlement date. Only available for ACH payments. | `YYYY-MM-DD` |
 
-API Search Chargeback
----------------------
+## API Search Batch
 
 ### Request Parameters
 
 > Request Example:
 
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<PAYMENTREQUEST>
+   <TRANSACTIONHEADER>
+      <PWVERSION>3</PWVERSION>
+      <PWCLIENTID>{clientId}</PWCLIENTID>
+      <PWKEY>{key}</PWKEY>
+      <PWUSER>{username}</PWUSER>
+      <PWPASS>{password}</PWPASS>
+      <PWTRANSACTIONTYPE>SEARCHBATCH</PWTRANSACTIONTYPE>
+   </TRANSACTIONHEADER>
+   <SEARCHCONDITION>
+      <COND_DATEFROM>2026-11-01 00:00:00</COND_DATEFROM>
+      <COND_DATETO>2026-11-07 23:59:59</COND_DATETO>
+      <COND_CLOSEDATEFROM>2026-11-01 00:00:00</COND_CLOSEDATEFROM>
+      <COND_CLOSEDATETO>2026-11-07 23:59:59</COND_CLOSEDATETO>
+      <COND_BATCHTYPE></COND_BATCHTYPE>
+      <COND_BATCHID>168355,168360</COND_BATCHID>
+      <COND_STATUS></COND_STATUS>
+      <INCLUDEDETAIL>TRUE</INCLUDEDETAIL>
+   </SEARCHCONDITION>
+</PAYMENTREQUEST>
 ```
+
+To search open or closed batches within the gateway, submit `SEARCHBATCH` in the `<PWTRANSACTIONTYPE />` parameter along with the desired `<SEARCHCONDITION />` values. The response returns the totals for each matching batch. Set `INCLUDEDETAIL` to `TRUE` to also return the transactions in each batch.
+
+| Parameter | Required | Type | Description | Validation |
+| --- | --- | --- | --- | --- |
+| PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
+| PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `SEARCHBATCH` |
+| COND_BATCHID | | string | Search by one or more Batch IDs returned by the gateway, separated by commas. | Example: `168355,168360` |
+| COND_BATCHTYPE | | string | Search by batch type. | Fixed options: `ALL`, `CARD`, `ACH`, `CHECK21` |
+| COND_STATUS | | string | Search by batch status. | Fixed options: `ALL`, `OPEN`, `CLOSED` |
+| COND_DATEFROM | | DateTime | Search by batch open date, range from. | Date Format `yyyy-mm-dd HH:MM:SS`. |
+| COND_DATETO | | DateTime | Search by batch open date, range to. * The range from `COND_DATEFROM` to `COND_DATETO` must be no more than 7 days. | Date Format `yyyy-mm-dd HH:MM:SS`. |
+| COND_CLOSEDATEFROM | | DateTime | Search by batch close date, range from. | Date Format `yyyy-mm-dd HH:MM:SS`. |
+| COND_CLOSEDATETO | | DateTime | Search by batch close date, range to. * The range from `COND_CLOSEDATEFROM` to `COND_CLOSEDATETO` must be no more than 7 days. | Date Format `yyyy-mm-dd HH:MM:SS`. |
+| INCLUDEDETAIL | | Bool | When `TRUE`, the response includes `PWPAYDETAILS`: the transaction ID and result of each transaction in the batch. | Options: `TRUE` or `FALSE` |
+
+### Response Parameters
+
+> Response Example:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<PAYMENTRESPONSE>
+    <RESULT>SUCCESS</RESULT>
+    <PWCLIENTID>153</PWCLIENTID>
+    <BATCHRESULT>
+        <PWBATCH>
+            <BATCHID>168355</BATCHID>
+            <BATCHTYPE>CARD</BATCHTYPE>
+            <BATCHSTATUS>CLOSED</BATCHSTATUS>
+            <OPENDATETIME>2026-10-26 15:20:45</OPENDATETIME>
+            <CLOSEDATETIME>2026-10-26 22:01:19</CLOSEDATETIME>
+            <SALESCOUNT>1</SALESCOUNT>
+            <SALESAMOUNT>123.45</SALESAMOUNT>
+            <CREDITCOUNT>0</CREDITCOUNT>
+            <CREDITAMOUNT>0.00</CREDITAMOUNT>
+            <VOIDCOUNT>0</VOIDCOUNT>
+            <VOIDAMOUNT>0.00</VOIDAMOUNT>
+            <NETCREDITCOUNT>1</NETCREDITCOUNT>
+            <NETCREDITAMOUNT>123.45</NETCREDITAMOUNT>
+            <NETADJAMOUNT>0.00</NETADJAMOUNT>
+            <NETTRANSAMOUNT>123.45</NETTRANSAMOUNT>
+            <PWPAYDETAILS>
+                <PWPAYDETAIL>
+                    <PWUID>10213287</PWUID>
+                    <RESULT>DECLINED</RESULT>
+                </PWPAYDETAIL>
+                <PWPAYDETAIL>
+                    <PWUID>10213288</PWUID>
+                    <RESULT>DECLINED</RESULT>
+                </PWPAYDETAIL>
+                <PWPAYDETAIL>
+                    <PWUID>10213289</PWUID>
+                    <RESULT>DECLINED</RESULT>
+                </PWPAYDETAIL>
+                <PWPAYDETAIL>
+                    <PWUID>10213324</PWUID>
+                    <RESULT>DECLINED</RESULT>
+                </PWPAYDETAIL>
+                <PWPAYDETAIL>
+                    <PWUID>10213325</PWUID>
+                    <RESULT>DECLINED</RESULT>
+                </PWPAYDETAIL>
+                <PWPAYDETAIL>
+                    <PWUID>10213326</PWUID>
+                    <RESULT>DECLINED</RESULT>
+                </PWPAYDETAIL>
+                <PWPAYDETAIL>
+                    <PWUID>10213327</PWUID>
+                    <RESULT>SETTLED</RESULT>
+                </PWPAYDETAIL>
+            </PWPAYDETAILS>
+        </PWBATCH>
+        <PWBATCH>
+            <BATCHID>168360</BATCHID>
+            <BATCHTYPE>CARD</BATCHTYPE>
+            <BATCHSTATUS>CLOSED</BATCHSTATUS>
+            <OPENDATETIME>2026-11-04 14:31:04</OPENDATETIME>
+            <CLOSEDATETIME>2026-11-04 22:01:04</CLOSEDATETIME>
+            <SALESCOUNT>1</SALESCOUNT>
+            <SALESAMOUNT>123.89</SALESAMOUNT>
+            <CREDITCOUNT>0</CREDITCOUNT>
+            <CREDITAMOUNT>0.00</CREDITAMOUNT>
+            <VOIDCOUNT>0</VOIDCOUNT>
+            <VOIDAMOUNT>0.00</VOIDAMOUNT>
+            <NETCREDITCOUNT>1</NETCREDITCOUNT>
+            <NETCREDITAMOUNT>123.89</NETCREDITAMOUNT>
+            <NETADJAMOUNT>0.00</NETADJAMOUNT>
+            <NETTRANSAMOUNT>123.89</NETTRANSAMOUNT>
+            <PWPAYDETAILS>
+                <PWPAYDETAIL>
+                    <PWUID>10213329</PWUID>
+                    <RESULT>SETTLED</RESULT>
+                </PWPAYDETAIL>
+            </PWPAYDETAILS>
+        </PWBATCH>
+    </BATCHRESULT>
+</PAYMENTRESPONSE>
+```
+
+The gateway will return a `PWBATCH` group for each matching batch, with the following parameters in the XML response:
+
+| Parameter | Type | Description | Options |
+| --- | --- | --- | --- |
+| BATCHID | int | Unique identifier for the batch. | |
+| BATCHTYPE | string | The type of batch. | `CARD`, `ACH`, `CHECK21` |
+| BATCHSTATUS | string | The status of the batch. | `OPEN`, `CLOSED` |
+| OPENDATETIME | DateTime | Date and time the batch was opened. | `YYYY-MM-DD HH:MM:SS` |
+| CLOSEDATETIME | DateTime | Date and time the batch was closed. | `YYYY-MM-DD HH:MM:SS` |
+| SALESCOUNT | int | Number of sale transactions in the batch. | |
+| SALESAMOUNT | decimal | Total amount of sale transactions in the batch. | |
+| CREDITCOUNT | int | Number of credit (refund) transactions in the batch. | |
+| CREDITAMOUNT | decimal | Total amount of credit (refund) transactions in the batch. | |
+| VOIDCOUNT | int | Number of voided transactions in the batch. | |
+| VOIDAMOUNT | decimal | Total amount of voided transactions in the batch. | |
+| NETCREDITCOUNT | int | Net number of transactions in the batch. | |
+| NETCREDITAMOUNT | decimal | Net amount of the batch: sales minus credits. | |
+| NETADJAMOUNT | decimal | Net adjustment amount of the batch. | |
+| NETTRANSAMOUNT | decimal | Net transaction amount of the batch, including adjustments. | |
+| PWPAYDETAILS | group | The transactions in the batch, one `PWPAYDETAIL` group per transaction. Returned only when `INCLUDEDETAIL` is `TRUE`. | |
+| PWUID | int | Unique transaction ID, inside `PWPAYDETAIL`. | |
+| RESULT | string | Status of the transaction, inside `PWPAYDETAIL`. | See [Transaction Result values](#transaction-result-values). |
+
+## API Search Chargeback
+
+### Request Parameters
+
+> Request Example:
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -2734,17 +2862,17 @@ To search Chargeback transactions within the gateway, submit `SEARCHCB` in the `
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `SEARCHCB` |
-| XOPTION |  | Bool | Show the search result in XML or escaped XML. | Options: `TRUE` `FALSE` |
-| COND_DATEFROM |  | DateTime | Search date range from. | Date Format `YYYY-MM-DD`. |
-| COND_DATETO |  | DateTime | Search date range to. | Date Format `YYYY-MM-DD`. |
-| COND_CBTYPE | ✓ | string | Chargeback Search Options. | Options: `ALL` `CHARGEBACK`: Credit card chargebacks `RETRIEVAL`: Credit card retrieval `RETURN`: ACH returns `NOC`: ACH notification of change `REJECT`: Rejected settlement |
-| COND_INSTITUTION | ✓ | string | Chargeback Search Options. | Options: `ALL`: Search for Chargebacks for all the MIDS in the institution. `CURRENT`: Search for Chargebacks for the current MID only. |
+| XOPTION | | Bool | Show the search result in XML or escaped XML. | Options: `TRUE` `FALSE` |
+| COND_DATEFROM | | DateTime | Search date range from. | Date Format `YYYY-MM-DD`. |
+| COND_DATETO | | DateTime | Search date range to. | Date Format `YYYY-MM-DD`. |
+| COND_CBTYPE | ✓ | string | Chargeback Search Options. | Options: `ALL`; `CHARGEBACK`: Credit card chargebacks; `RETRIEVAL`: Credit card retrieval; `RETURN`: ACH returns; `NOC`: ACH notification of change; `REJECT`: Rejected settlement |
+| COND_INSTITUTION | ✓ | string | Chargeback Search Options. | Options: `ALL`: Search for Chargebacks for all the MIDS in the institution.; `CURRENT`: Search for Chargebacks for the current MID only. |
 
 ### Response Parameters
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>SUCCESS</RESULT>
@@ -2800,34 +2928,33 @@ The gateway will return the following parameters in the XML response:
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
-| MID | int | Merchant Identifier. |  |
-| EXTERNALMID | int | External Merchant Identifier. |  |
-| PWUID | int | Unique transaction ID associated with the transaction(s) being searched. |  |
-| CARDTYPE | string | The type of card the transaction(s) being searched were processed with. |  |
-| NAME | string | Account holder full name. |  |
+| MID | int | Merchant Identifier. | |
+| EXTERNALMID | int | External Merchant Identifier. | |
+| PWUID | int | Unique transaction ID associated with the transaction(s) being searched. | |
+| CARDTYPE | string | The type of card the transaction(s) being searched were processed with. | |
+| NAME | string | Account holder full name. | |
 | RETURNDATE | Date | Timestamp of the Search transaction. | `YYYY-MM-DD` |
-| RESULT | string | Status for the transaction. | See [Transaction Result values](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#transaction-result-values). |
-| RETURNAMOUNT | decimal | Return Amount of transaction(s) being searched. |  |
-| RETURNCODE | string | Return code associated with the transaction. |  |
-| RESPONSETEXT | string | Response Text of the Transaction. |  |
+| RESULT | string | Status for the transaction. | See [Transaction Result values](#transaction-result-values). |
+| RETURNAMOUNT | decimal | Return Amount of transaction(s) being searched. | |
+| RETURNCODE | string | Return code associated with the transaction. | |
+| RESPONSETEXT | string | Response Text of the Transaction. | |
 | CBCYCLE | int | Chargeback Cycle. | Currently it is always "`1`" |
 | CBCURRENCY | string | Chargeback Currency. | `USD` / `EUR` / `CNY` |
-| CBTRACENUM | int | Trace number for each chargeback record. |  |
-| TRAMOUNT | decimal | Original transaction amount. |  |
+| CBTRACENUM | int | Trace number for each chargeback record. | |
+| TRAMOUNT | decimal | Original transaction amount. | |
 | TRCURRENCY | string | Original transaction currency. | `USD` / `EUR` / `CNY` |
 | TRDATETIME | Datetime | Original transaction date time. | `YYYY-MM-DD HH:mm:ss` |
 | PWINVOICENUBMER | int | Original transaction invoice number, provided by merchant. | Length 0~60 |
 | CARDDATA | int | Card number first 6 and last 4 number of the card will be displayed. | Example:123456xxxxxx1234 |
 | DESCRIPTOR | string | Descriptor showing on customer's bank statement. | Length 0~41 |
 
-API Search Periodic Plans
--------------------------
+## API Search Periodic Plans
 
 To search Periodic Plans within the gateway, submit the `GETPERIODICPLAN` in the `<PWTRANSACTIONTYPE />` parameter along with the desired `<SEARCHCONDITION />` by parameters `RECURRINGID`, `PWTOKEN` or `PWCID`. If more than one conditions is passed, the logic will consider only one condition and the precedence order is RECURRINGID>PWTOKEN>PWCID.
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -2852,15 +2979,15 @@ To search Periodic Plans within the gateway, submit the `GETPERIODICPLAN` in the
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `GETPERIODICPLAN` |
 | XOPTION | ✓ | Bool | Show the search result in XML or escaped XML. | `TRUE` or `FALSE` |
-| RECURRINGID |  | int | Periodic Plan ID. |  |
-| PWTOKEN |  | string | Token returned by the Paywire Gateway. |  |
-| PWCID |  | string | Identifier for Customer stored in the Paywire Vault. |  |
+| RECURRINGID | | int | Periodic Plan ID. | |
+| PWTOKEN | | string | Token returned by the Paywire Gateway. | |
+| PWCID | | string | Identifier for Customer stored in the Paywire Vault. | |
 
 ### Response Parameters
 
 > Approved Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>SUCCESS</RESULT>
@@ -2908,7 +3035,7 @@ To search Periodic Plans within the gateway, submit the `GETPERIODICPLAN` in the
 
 > Declined Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>ERROR</RESULT>
@@ -2920,44 +3047,43 @@ The gateway will return the following parameters in the XML response:
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
-| PWCID | string | Identifier for Customer stored in the Paywire Vault. |  |
-| EMAIL | string | Account Holder's email address. |  |
-| ADDRESS | string | Account Holder's primary address. |  |
-| ADDRESS2 | string | Account Holder's secondary address. |  |
-| CITY | string | Account Holder's city of residence. |  |
-| STATE | string | Account Holder's state or province of residence. |  |
-| ZIP | string | Account Holder's address postal/zip code. See important note on [Zip Codes](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Zip-codes). |  |
-| PWTOKEN | string | Unique token representing a customer's card or account details stored on the Paywire Gateway. |  |
+| PWCID | string | Identifier for Customer stored in the Paywire Vault. | |
+| EMAIL | string | Account Holder's email address. | |
+| ADDRESS | string | Account Holder's primary address. | |
+| ADDRESS2 | string | Account Holder's secondary address. | |
+| CITY | string | Account Holder's city of residence. | |
+| STATE | string | Account Holder's state or province of residence. | |
+| ZIP | string | Account Holder's address postal/zip code. See important note on [Zip Codes](#Zip-codes). | |
+| PWTOKEN | string | Unique token representing a customer's card or account details stored on the Paywire Gateway. | |
 | PWMEDIA | string | Defines the payment method. | `CC` `ECHECK` |
 | BANKACCTTYPE | string | Type of Bank Account. Returned only when `ECHECK` in `PWMEDIA` and a valid `PWTOKEN` are submitted in the request. | `CHECKING`, `SAVINGS` |
 | CCTYPE | string | Type of Credit Card. Returned only when `CC` in `PWMEDIA`. | `VISA`, `MC`, `DISC`, `AMEX`, `CUP`, `JCB`, `DINERS` |
-| MACCOUNT | string | Masked account number. |  |
-| EXP_MM | string | Card expiry month. Returned only when `CC` in `PWMEDIA`. |
-| EXP_YY | string | Card expiry year. Returned only when `CC` in `PWMEDIA`. |
-| ACCOUNTHOLDERFIRSTNAME | string | Account Holder's first name. |  |
-| ACCOUNTHOLDERLASTNAME | string | Account Holder's last name. |  |
-| RECURRINGID | int | Periodic identifier of a periodic plan that a transaction forms part of. |  |
+| MACCOUNT | string | Masked account number. | |
+| EXP_MM | string | Card expiry month. Returned only when `CC` in `PWMEDIA`. | |
+| EXP_YY | string | Card expiry year. Returned only when `CC` in `PWMEDIA`. | |
+| ACCOUNTHOLDERFIRSTNAME | string | Account Holder's first name. | |
+| ACCOUNTHOLDERLASTNAME | string | Account Holder's last name. | |
+| RECURRINGID | int | Periodic identifier of a periodic plan that a transaction forms part of. | |
 | CREATEDDATETIME | Datetime | Transaction created date time. | `YYYY-MM-DD HH:mm:ss` |
 | DELETEDDATETIME | Datetime | Transaction deleted date time. | `YYYY-MM-DD HH:mm:ss` |
 | BILLSTARTDATE | Datetime | Billing Start Date. | `MM/DD/YYYY` |
 | BILLENDDATE | Datetime | Billing End Date. | `MM/DD/YYYY` |
 | BILLNEXTDATE | Datetime | Next Billing Date. | `MM/DD/YYYY` |
 | BILLCYCLE | string | The BILLING CYCLE at which periodic payments are charged. | `W`: Weekly, `B`: Bi-weekly, `M`: Monthly, `H`: Semi-monthly, `Q`: Quarterly, `S`: Semi-annual, `Y`: Yearly |
-| AMOUNT | int/decimal | Amount of the transaction. |
-| ADJAMOUNT | int/decimal | The adjustment amount calculated by the gateway, based on the Adjustment rate or fixed amount set in the merchant configuration. This can be either the Cash Discount markdown or the Convenience Fee. |
-| TOTALAMOUNT | int/decimal | Sum of AMOUNT and ADJAMOUNT of the transaction. |
-| PLANTOTALAMOUNT | int/decimal | Total Plan amount of the periodic plan. |
-| PAYMENTLEFT | int | Remaining Payment cycles for the periodic plan. |
-| PAYMENTPROCESSED | int | Number of Payments processed for the periodic plan. |
-| ORDERID | string | The order number associated with this periodic plan. |
-| DESCRIPTION | string | The description associated with this periodic plan. |
+| AMOUNT | int/decimal | Amount of the transaction. | |
+| ADJAMOUNT | int/decimal | The adjustment amount calculated by the gateway, based on the Adjustment rate or fixed amount set in the merchant configuration. This can be either the Cash Discount markdown or the Convenience Fee. | |
+| TOTALAMOUNT | int/decimal | Sum of AMOUNT and ADJAMOUNT of the transaction. | |
+| PLANTOTALAMOUNT | int/decimal | Total Plan amount of the periodic plan. | |
+| PAYMENTLEFT | int | Remaining Payment cycles for the periodic plan. | |
+| PAYMENTPROCESSED | int | Number of Payments processed for the periodic plan. | |
+| ORDERID | string | The order number associated with this periodic plan. | |
+| DESCRIPTION | string | The description associated with this periodic plan. | |
 
-API BIN Validation
-------------------
+## API BIN Validation
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -2976,7 +3102,7 @@ API BIN Validation
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>SUCCESS</RESULT>
@@ -3001,27 +3127,26 @@ To process a BIN validation, send the BIN number and the system will return the 
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `BINVALIDATION` |
-| BINNUMBER | ✓ | string | The first 6 ~ 8 digits of the card number. 8 Digit is recommended for better accuracy |  |
+| BINNUMBER | ✓ | string | The first 6 ~ 8 digits of the card number. 8 Digit is recommended for better accuracy | |
 
 ### Response Parameters
 
 | Parameter | Type | Description | Options |
 | --- | --- | --- | --- |
-| BIN | string | The BIN number being validated. |  |
+| BIN | string | The BIN number being validated. | |
 | BRAND | string | The card brand of the validated BIN number | `VISA`, `MASTERCARD`, `DISCOVER`, `AMEX`, `CUP` |
 | CARDTYPE | string | The card type of the validated BIN number | `CREDIT`, `DEBIT` |
-| SUBTYPE | string | The sub type of the validated BIN number if applicable, 0 ~ 50 characters |  |
-| BANK | string | The bank name of the validated BIN number if applicable, 0 ~ 50 characters |  |
-| COUNTRY | string | The country of the validated BIN number if applicable, 3 characters |  |
+| SUBTYPE | string | The sub type of the validated BIN number if applicable, 0 ~ 50 characters | |
+| BANK | string | The bank name of the validated BIN number if applicable, 0 ~ 50 characters | |
+| COUNTRY | string | The country of the validated BIN number if applicable, 3 characters | |
 | ISFSA | bool | `TRUE` if the card is an FSA/HSA card. | `TRUE`/`FALSE` |
 | ISPREPAID | bool | `TRUE` if the card is an prepaid card. | `TRUE`/`FALSE` |
 
-API Send Receipt
-----------------
+## API Send Receipt
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -3041,7 +3166,7 @@ API Send Receipt
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>SUCCESS</RESULT>
@@ -3056,15 +3181,14 @@ To send a receipt for an existing transaction, submit `SENDRECEIPT` in the `<PWT
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
 | PWTRANSACTIONTYPE | ✓ | string | Defines what transaction to process. | `SENDRECEIPT` |
-| PWUNIQUEID | ✓ | int | Unique transaction ID returned in the transaction response, associated with the transaction to send a receipt for. |  |
-| EMAIL | ✓ | string | Account Holder's email address. |  |
+| PWUNIQUEID | ✓ | int | Unique transaction ID returned in the transaction response, associated with the transaction to send a receipt for. | |
+| EMAIL | ✓ | string | Account Holder's email address. | |
 
-API Level 3 Processing
-----------------------
+## API Level 3 Processing
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -3147,7 +3271,7 @@ API Level 3 Processing
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <RESULT>APPROVAL</RESULT>
@@ -3166,14 +3290,12 @@ API Level 3 Processing
 
 The payment card processing system is set up on three levels:
 
-1.   Level 1 transactions for domestic card holders using personal cards. 
-    *   Data includes standard card information such as the card number, card expiration date, billing address, zip code and invoice number.
-
-2.   Level 2 transactions for domestic corporate cards. 
-    *   Data required to qualify for this level includes a summary of applicable taxes, customer references and purchase order numbers on top of Level 1 data.
-
-3.   Level 3 transactions for government-issued credit cards or corporate cards. 
-    *   Data to include line item details with product codes, description, quantity, and unit costs on top of Level 1 and Level 2 data.
+1. Level 1 transactions for domestic card holders using personal cards.
+   - Data includes standard card information such as the card number, card expiration date, billing address, zip code and invoice number.
+2. Level 2 transactions for domestic corporate cards.
+   - Data required to qualify for this level includes a summary of applicable taxes, customer references and purchase order numbers on top of Level 1 data.
+3. Level 3 transactions for government-issued credit cards or corporate cards.
+   - Data to include line item details with product codes, description, quantity, and unit costs on top of Level 1 and Level 2 data.
 
 To process Level 3 transactions, please include the required fields below with each payment request.
 
@@ -3181,14 +3303,14 @@ The following need to be submitted in the `LEVEL3` block:
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
-| DUTYAMOUNT | ✓ | int | Duty amount in the transaction. |  |
-| DISCOUNTAMOUNT | (✓) | int/decimal | The discount amount applied to the transaction. Required when processing a transaction using VISA. |  |
-| SHIPAMOUNT | ✓ | int/decimal | The shipping cost in the total transaction amount. |  |
+| DUTYAMOUNT | ✓ | int | Duty amount in the transaction. | |
+| DISCOUNTAMOUNT | (✓) | int/decimal | The discount amount applied to the transaction. Required when processing a transaction using VISA. | |
+| SHIPAMOUNT | ✓ | int/decimal | The shipping cost in the total transaction amount. | |
 | SHIPFROMZIP | ✓ | string | The originator's ZIP code. | `1/9` |
 | SHIPTOZIP | ✓ | string | The destination's ZIP code. | `1/9` |
 | DESTCOUNTRYCODE | ✓ | string | The destination's country code. | `2/3`, ISO-3166 codes |
 | LINEITEMCOUNT | ✓ | int | Count of line items being submitted. | `1/999` |
-| PONUMBER |  | string | Purchase Order number for the transaction. | `0/60` |
+| PONUMBER | | string | Purchase Order number for the transaction. | `0/60` |
 | MERCHANTTAXID | (✓) | string | Merchant VAT tax number. Required when processing a transaction using VISA. | `0/20` |
 | CUSTOMERTAXID | (✓) | string | Customer VAT registration number. Required when processing a transaction using VISA. | `0/20` |
 | COMMODITYCODE | (✓) | string | Summary Commodity Code. Required when processing a transaction using VISA. | `0/4` |
@@ -3199,21 +3321,20 @@ The following need to be submitted in the `LINEITEM` tags within `LINEITEMS`, ne
 | --- | --- | --- | --- | --- |
 | ITEM_DESCRIPTION | ✓ | string | Description of the item. | `1/35` |
 | ITEM_CODE | (✓) | string | Product code, identifier or SKU. Required when processing a transaction using VISA or Mastercard. | `0/12` |
-| ITEM_QUANTITY | ✓ | decimal | Product quantity. |  |
+| ITEM_QUANTITY | ✓ | decimal | Product quantity. | |
 | ITEM_UNITMEASURE | (✓) | string | Unit of measure for the line item. Required when processing a transaction using VISA or Mastercard. | `0/12` |
 | ITEM_UNITCOST | ✓ | string | Cost of item per unit of measure before tax/discount. | `1/12` |
 | ITEM_TAXAMOUNT | (✓) | string | Tax amount for item. Required when processing a transaction using VISA or Mastercard. | `0/12` |
-| ITEM_TAXRATE | (✓) | decimal | Tax rate for item. Required when processing a transaction using VISA or Mastercard. |  |
+| ITEM_TAXRATE | (✓) | decimal | Tax rate for item. Required when processing a transaction using VISA or Mastercard. | |
 | ITEM_DISCOUNTIND | (✓) | string | Identifies whether a discount has been applied. Required when processing a transaction using Mastercard. | Options: `Y`, `N` |
 | ITEM_DISCOUNT | (✓) | string | Discount per item. Required when processing a transaction using VISA or Mastercard. | `0/12` |
 | ITEM_TOTALAMOUNT | (✓) | string | Total amount of this line item. Required when processing a transaction using VISA. | `0/12` |
 | ITEM_COMMODITYCODE | (✓) | string | Commodity Code. Required when processing a transaction using VISA. | `0/12` |
 | ITEM_TAXTYPE | (✓) | string | Tax type. Required when processing a transaction using Mastercard. | `0/4` |
 | ITEM_NETGROSSIND | (✓) | string | Indicates whether the submitted amount is Net or Gross. Required when processing a transaction using Mastercard. | Options: `N` - Net, `G` - Gross |
-| ITEM_EXTAMOUNT | (✓) | string | Extended item amount. Required when processing a transaction using Mastercard. |  |
+| ITEM_EXTAMOUNT | (✓) | string | Extended item amount. Required when processing a transaction using Mastercard. | |
 
-Digital Wallet Data Group
--------------------------
+## Digital Wallet Data Group
 
 Basic fields of the `DIGITALWALLET` group:
 
@@ -3226,22 +3347,25 @@ If you have decrypted payload with the transactions, please use `CARDNUMBER`, `E
 
 | Value | Description |
 | --- | --- |
-| `ISTDES` | `TRUE` or `FALSE` |
-| `CAVV` | The CAVV data or the equivalent crypto data received from the authenticator |
+| `ISTDES` | `TRUE` if the cryptogram (CAVV) is present, otherwise `FALSE` |
+| `CAVV` | The CAVV data or the equivalent cryptogram received from the authenticator |
 | `ECI` | The ECI value received from the authenticator |
-| `UCAF` | The UCAF indicator received from the authenticator (MasterCard Only). |
 
-OSBP Reference
---------------
+# OSBP Reference
 
 The OSBP expedites integration with the Paywire Gateway, moving PCI out-of-scope by collecting all card and ACH data on an externally-hosted PCI-Certified payment page.
 
-OSBP Overview
--------------
+## OSBP Overview
 
 > Source Code Example:
 
+```shell
+
+// not possible using cURL
+
 ```
+
+```csharp
 // Sending Page
 protected void PaymentButton(object sender, EventArgs e)
 {
@@ -3279,6 +3403,7 @@ public string base64Encode(string data)
      }
 }
 
+
 // Receiving Page
 protected void Page_Load(object sender, EventArgs e)
 {
@@ -3314,19 +3439,20 @@ public string base64Decode(string data)
 
 To process payments using the Paywire OSBP, you must:
 
-1.   Optionally collect non-PCI customer information such as Name, Address and Contact information from your website.
-2.   Create a Sale XML request string including Authentication parameters, Approval URL and Decline URL.
-3.   Perform a HTTP POST with a HTML form containing the XML request string to the OSBP endpoint using the relevant URL.
-4.   Customer is redirected to the Paywire OSBP, possibly with the option to choose a Payment Method.
-5.   Customer completes or cancels the payment.
-6.   The Paywire OSBP returns a HTTP POST with an XML response to the Approval or Decline URL, depending on the result of the transaction.
+1. Optionally collect non-PCI customer information such as Name, Address and Contact information from your website.
+2. Create a Sale XML request string including Authentication parameters, Approval URL and Decline URL.
+3. Perform a HTTP POST with a HTML form containing the XML request string to the OSBP endpoint using the relevant URL.
+4. Customer is redirected to the Paywire OSBP, possibly with the option to choose a Payment Method.
+5. Customer completes or cancels the payment.
+6. The Paywire OSBP returns a HTTP POST with an XML response to the Approval or Decline URL, depending on the result of the transaction.
 
-* * *
+> It is greatly encouraged to send a Base64 encoded  request string to the OSBP.
 
-[![Image 2: OSBP Process Flowchart](https://project.paywire.com/dbtranz/docs/OSBP/files/images/pwosbpflowv1.png)](https://project.paywire.com/dbtranz/docs/OSBP/files/images/pwosbpflowv1.png)
+---
 
-OSBP Endpoints
---------------
+[![OSBP Process Flowchart](images/pwosbpflowv1.png)](images/pwosbpflowv1.png)
+
+## OSBP Endpoints
 
 The same OSBP endpoint is available for all requests, across all environments:
 
@@ -3334,8 +3460,7 @@ The same OSBP endpoint is available for all requests, across all environments:
 
 `Content-Type: text/xml`
 
-OSBP Transaction Types
-----------------------
+## OSBP Transaction Types
 
 The Paywire OSBP only supports `SALE` transactions. Please use the API to post Voids and Credits:
 
@@ -3343,8 +3468,7 @@ The Paywire OSBP only supports `SALE` transactions. Please use the API to post V
 | --- | --- |
 | SALE | Charge a card or bank account (if applicable). |
 
-OSBP PWCTRANSTYPE
------------------
+## OSBP PWCTRANSTYPE
 
 Use this to define pre-set behaviors for the chosen Transaction Type:
 
@@ -3354,12 +3478,11 @@ Use this to define pre-set behaviors for the chosen Transaction Type:
 | 4 | Process a Sale or Authorization and add a new token for OSBP and VPOS usage. |
 | 5 | Periodically, add a new token for OSBP and VPOS usage. |
 
-OSBP One-Time Sale
-------------------
+## OSBP One-Time Sale
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -3394,7 +3517,7 @@ OSBP One-Time Sale
 
 > Approved Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
   <PWCLIENTID>0000000001</PWCLIENTID>
@@ -3417,7 +3540,7 @@ OSBP One-Time Sale
 
 > Declined Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
    <RESULT>DECLINED</RESULT>
@@ -3451,7 +3574,7 @@ To process a Sale transaction, submit `SALE` in the `<PWTRANSACTIONTYPE />` para
 | CVREQ |  | bool | Defines whether to request the card CVV on the payment form. A value of `FALSE` will hide the CVV field. |  |
 | DETAILAMOUNT |  | int | The detail amount for the SAP interface associated with this line item. Required for specific Merchant IDs. |  |
 | PWCID |  | string | Paywire Customer Identifier. This should be stored in the merchant database for future use. When submitted with `PWCTRANSTYPE` values of `4` or `5`, it associates the created token with this customer. When not submitted for the same `PWCTRANSTYPE`, a customer is created in the Paywire Vault and a `PWCID` is returned in the response. |  |
-| PWCTRANSTYPE | ✓ | string | Transaction sub-type, allowing for different activities. | Fixed options: [OSBP PWCTRANSTYPE](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#osbp-pwctranstype) |
+| PWCTRANSTYPE | ✓ | string | Transaction sub-type, allowing for different activities. | Fixed options: [OSBP PWCTRANSTYPE](#osbp-pwctranstype) |
 | ENFORCEPAYMENTTYPE |  | bool | If set to `TRUE`, enforce the payment type based on PWMEDIA | `TRUE/FALSE` |
 | PWMEDIA |  | string | If `ENFORCEPAYMENTTYPE` is set to `TRUE`, only the specified payment type will display on the payment page. | `CC` or `ECHECK` |
 | COMPANYNAME |  | string | Company name of the customer. |  |
@@ -3460,9 +3583,9 @@ To process a Sale transaction, submit `SALE` in the `<PWTRANSACTIONTYPE />` para
 | ADDRESS1 |  | string | Account Holder's primary address. |  |
 | ADDRESS2 |  | string | Account Holder's secondary address. |  |
 | CITY |  | string | Account Holder's city of residence. |  |
-| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#convenience-fees). |  |
+| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](#convenience-fees). |  |
 | COUNTRY |  | string | Account Holder's country of residence. |  |
-| ZIP |  | string | Account Holder's address postal/zip code. See important note on [Zip Codes](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Zip-codes). |  |
+| ZIP |  | string | Account Holder's address postal/zip code. See important note on [Zip Codes](#Zip-codes). |  |
 | EMAIL |  | string | Account Holder's email address. |  |
 | PRIMARYPHONE |  | string | Account Holder's primary phone number. |  |
 | WORKPHONE |  | string | Account Holder's work phone number. |  |
@@ -3481,10 +3604,10 @@ To process a Sale transaction, submit `SALE` in the `<PWTRANSACTIONTYPE />` para
 | --- | --- | --- | --- |
 | RESULT | string | Transaction Result | `APPROVAL` , `DECLINED` ,`ERROR` |
 | RESTEXT | string | Transaction response message. |  |
-| RESPONSECODE | string | Card transaction response code returned from the processor. | Data varies based on processor config. See: [Processor-Decline-Code](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Processor-Decline-Code) |
+| RESPONSECODE | string | Card transaction response code returned from the processor. | Data varies based on processor config. See: [Processor-Decline-Code](#Processor-Decline-Code) |
 | BATCHID | string | Transaction batch ID. |  |
 | PWCLIENTID | string | Authentication credential provided to you by the administrator. |  |
-| PAYMETH | string | Method of payment that the transaction was processed with: `E` for web ACH, `C` for Card. |
+| PAYMETH | string | Method of payment that the transaction was processed with: `E` for web ACH, `C` for Card. |  |
 | PWUNIQUEID | string | The unique ID of the transaction. |  |
 | AHNAME | string | The full name of the account holder. |  |
 | AHFIRSTNAME | string | The first name of the account holder. |  |
@@ -3500,14 +3623,13 @@ To process a Sale transaction, submit `SALE` in the `<PWTRANSACTIONTYPE />` para
 | AUTHCODE | string | The auth code from the processor. |  |
 | AVSCODE | string | The AVS Response code from the processor. |  |
 | CVVCODE | string | The CVV Response code from the processor. |  |
-| ISDEBIT | Bool | Indicate if the card is a debit or credit card. | `TRUE`/`FALSE` |  |
+| ISDEBIT | Bool | Indicate if the card is a debit or credit card. | `TRUE`/`FALSE` |
 
-OSBP Store Token Only
----------------------
+## OSBP Store Token Only
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -3541,7 +3663,7 @@ OSBP Store Token Only
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <PWCLIENTID>000000001</PWCLIENTID>
@@ -3570,16 +3692,15 @@ To create a token without processing a sale, include a value of `TRUE` in `AUTHO
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
-| AUTHONLY | ✓ | bool | Processes an Authorization only when a value of `TRUE` is submitted. |  |
+| AUTHONLY | ✓ | bool | Processes an Authorization only when a value of `TRUE` is submitted. | |
 | PWSALEAMOUNT | ✓ | int/decimal | Amount of the transaction. A value of zero needs to be submitted when `AUTHONLY` is set to `TRUE`. | `0` or `0.00` |
 | PWCTRANSTYPE | ✓ | string | Submit `4` to store a token. | `4` |
 
-OSBP Create Customer
---------------------
+## OSBP Create Customer
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -3606,7 +3727,7 @@ OSBP Create Customer
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <PWCLIENTID>000000001</PWCLIENTID>
@@ -3632,23 +3753,22 @@ OSBP Create Customer
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
-| AUTHTOKEN | ✓ | string | The Authentication Token to be used when calling the [OSBP](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#authentication). |  |
-| PWINVOICENUMBER |  | string | The merchant's unique invoice number associated with this transaction. | `0/20`, Alphanumeric |
-| PWAPPROVALURL | ✓ | string | A URL on the merchant's website that the return XML data will be posted to if transaction is approved. |  |
-| PWDECLINEURL | ✓ | string | A URL on the merchant's website to which the return XML data will be posted if the transaction is declined or any error occurs. |  |
+| AUTHTOKEN | ✓ | string | The Authentication Token to be used when calling the [OSBP](#authentication). | |
+| PWINVOICENUMBER | | string | The merchant's unique invoice number associated with this transaction. | `0/20`, Alphanumeric |
+| PWAPPROVALURL | ✓ | string | A URL on the merchant's website that the return XML data will be posted to if transaction is approved. | |
+| PWDECLINEURL | ✓ | string | A URL on the merchant's website to which the return XML data will be posted if the transaction is declined or any error occurs. | |
 | PWCTRANSTYPE | ✓ | string | Submit `4` to create Customer Token. | `4` |
-| FORCESAVETOKEN | ✓ | Enum | Available for PWCTRANSTYPE = 2 or 4, default is `TRUE`, Set to `FALSE` to allow the customer to decide to save the token or not. | `TRUE` `FALSE` |
-| PWCID |  | string | Paywire Customer Identifier. |  |
-| FIRSTNAME |  | string | Account Holder's first name. |  |
-| LASTNAME |  | string | Account Holder's last name. |  |
-| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#convenience-fees). |  |
+| FORCESAVETOKEN | ✓ | Enum | Available for PWCTRANSTYPE = 2 or 4, default is `TRUE`, Set to `FALSE` to allow the customer to decide to save the token or not. | `TRUE`; `FALSE` |
+| PWCID | | string | Paywire Customer Identifier. | |
+| FIRSTNAME | | string | Account Holder's first name. | |
+| LASTNAME | | string | Account Holder's last name. | |
+| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](#convenience-fees). | |
 
-OSBP Customer Sale
-------------------
+## OSBP Customer Sale
 
 > Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -3676,7 +3796,7 @@ OSBP Customer Sale
 
 > Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
     <PWCLIENTID>000000001</PWCLIENTID>
@@ -3700,23 +3820,22 @@ OSBP Customer Sale
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
 | PWVERSION | ✓ | int | The Paywire Gateway version number. | `3` |
-| AUTHTOKEN | ✓ | string | The Authentication Token to be used when calling the [OSBP](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#authentication). |  |
-| PWINVOICENUMBER |  | string | The merchant's unique invoice number associated with this transaction. | `0/20`, Alphanumeric |
-| PWAPPROVALURL | ✓ | string | A URL on the merchant's website to which the return XML data will be posted if the transaction is approved. |  |
-| PWDECLINEURL | ✓ | string | A URL on the merchant's website to which the return XML data will be posted if the transaction is declined or any error occurs. |  |
+| AUTHTOKEN | ✓ | string | The Authentication Token to be used when calling the [OSBP](#authentication). | |
+| PWINVOICENUMBER | | string | The merchant's unique invoice number associated with this transaction. | `0/20`, Alphanumeric |
+| PWAPPROVALURL | ✓ | string | A URL on the merchant's website to which the return XML data will be posted if the transaction is approved. | |
+| PWDECLINEURL | ✓ | string | A URL on the merchant's website to which the return XML data will be posted if the transaction is declined or any error occurs. | |
 | PWCTRANSTYPE | ✓ | string | Submit `2` to conduct a Customer Sale. | `2` |
-| FORCESAVETOKEN | ✓ | Enum | Available for PWCTRANSTYPE = 2 or 4, default is `TRUE`, Set to `FALSE` to allow the customer to decide to save the token or not. | `TRUE` `FALSE` |
-| PWCID | ✓ | string | Paywire Customer Identifier. |  |
-| FIRSTNAME | ✓ | string | Account Holder's first name. |  |
-| LASTNAME | ✓ | string | Account Holder's last name. |  |
-| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#convenience-fees). |  |
+| FORCESAVETOKEN | ✓ | Enum | Available for PWCTRANSTYPE = 2 or 4, default is `TRUE`, Set to `FALSE` to allow the customer to decide to save the token or not. | `TRUE`; `FALSE` |
+| PWCID | ✓ | string | Paywire Customer Identifier. | |
+| FIRSTNAME | ✓ | string | Account Holder's first name. | |
+| LASTNAME | ✓ | string | Account Holder's last name. | |
+| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](#convenience-fees). | |
 
-OSBP Periodic Sale
-------------------
+## OSBP Periodic Sale
 
 > Request Example:
 
-```
+```xml
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
       ...
@@ -3737,11 +3856,10 @@ OSBP Periodic Sale
 ```
 
 > For brevity, parameters identical to the One-Time-Sale XML request structure have been summarized by `...`
-> 
-> 
+>
 > Approved Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
   <PWCLIENTID>0000000001</PWCLIENTID>
@@ -3767,7 +3885,7 @@ OSBP Periodic Sale
 
 > Declined Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
   <PWINVOICENUMBER>001001_20181003100218</PWINVOICENUMBER>
@@ -3776,24 +3894,25 @@ OSBP Periodic Sale
 </PAYMENTRESPONSE>
 ```
 
-In order to create a Periodic setup, submit `5` in the `<PWCTRANSTYPE>` parameter and include the `<RECURRING>` block in addition to the [One-Time-Sale parameters](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#osbp-one-time-sale).
+In order to create a Periodic setup, submit `5` in the `<PWCTRANSTYPE>` parameter and include the `<RECURRING>` block in addition to the [One-Time-Sale parameters](#osbp-one-time-sale).
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
-| PWCTRANSTYPE | ✓ | string | `5` | Fixed options: [OSBP PWCTRANSTYPE](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#osbp-pwctranstype). |
+| PWCTRANSTYPE | ✓ | string | `5` | Fixed options: [OSBP PWCTRANSTYPE](#osbp-pwctranstype). |
 | STARTON | ✓ | Date | Date the first payment must be charged. | Date Format: `yyyy-mm-dd`. |
-| FREQUENCY | ✓ | string | The frequency at which periodic payments are charged. | `W`: Weekly `B`: Bi-weekly `M`: Monthly `H`: Semi-monthly `Q`: Quarterly `S`: Semi-annual `Y`: Yearly |
+| FREQUENCY | ✓ | string | The frequency at which periodic payments are charged. | `W`: Weekly; `B`: Bi-weekly; `M`: Monthly; `H`: Semi-monthly; `Q`: Quarterly; `S`: Semi-annual; `Y`: Yearly |
 | PAYMENTS | ✓ | int | Number of payments to process until the periodic setup is expired. | `1/999` |
-| FIRSTNAME | ✓ | string | Account Holder's first name. |  |
-| LASTNAME | ✓ | string | Account Holder's last name. |  |
-| EMAIL | ✓ | string | Account Holder's email address. |  |
+| FIRSTNAME | ✓ | string | Account Holder's first name. | |
+| LASTNAME | ✓ | string | Account Holder's last name. | |
+| EMAIL | ✓ | string | Account Holder's email address. | |
 
-OSBP UnionPay
--------------
+> A user can access the Paywire VPOS to delete and modify Periodic Plans. Please see [VPOS Payment - Periodic Billing](https://project.paywire.com/dbtranz/docs/VPOS/files/index.htm#recurring-billing).
+
+## OSBP UnionPay
 
 > CUP OSBP #1: Request: Secure Plus One-Time Sale
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -3821,7 +3940,7 @@ OSBP UnionPay
 
 > CUP OSBP #1: Response: Secure Plus One-Time Sale
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
         <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -3845,7 +3964,7 @@ OSBP UnionPay
 
 > CUP OSBP #2: Request: Secure Plus Sale and save customer with token - New Customer (no PWCID):
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -3872,13 +3991,12 @@ OSBP UnionPay
   </PAYMENTREQUEST>
 ```
 
-> CUP OSBP #2 Example transaction notes:
-> 
->  Set FORCESAVETOKEN to FALSE to allow the customer to decide whether to save token.
+> CUP OSBP #2 Example transaction notes:  
+> Set FORCESAVETOKEN to FALSE to allow the customer to decide whether to save token.
 
 > CUP OSBP #2: Response: Secure Plus Sale and save customer with token - New Customer (no PWCID):
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
         <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -3902,17 +4020,14 @@ OSBP UnionPay
   </PAYMENTRESPONSE>
 ```
 
-> CUP OSBP #2 Response transaction notes:
-> 
->  PWCID: P0000007087 (The Customer ID, stands for a customer.) 
-> 
->  PWTOKEN: TFC0206A817A7459 (The Payment Token, stands for a payment method. A customer can have multiple payment methods.) 
-> 
->  PWUNIQUEID: 191601 (The Transaction Unique ID is to be used for the non-secureplus subsequent transactions.)
+> CUP OSBP #2 Response transaction notes:  
+> PWCID: P0000007087 (The Customer ID, stands for a customer.)  
+> PWTOKEN: TFC0206A817A7459 (The Payment Token, stands for a payment method. A customer can have multiple payment methods.)  
+> PWUNIQUEID: 191601 (The Transaction Unique ID is to be used for the non-secureplus subsequent transactions.)
 
 > CUP OSBP #3: Request: Secure Plus Token Sale - No Customer/PWCID involved, merchant to manage payment token:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -3939,13 +4054,12 @@ OSBP UnionPay
   </PAYMENTREQUEST>
 ```
 
-> CUP OSBP #3 Request transaction notes:
-> 
->  PWTOKEN is the one derived from CUP OSBP #2.
+> CUP OSBP #3 Request transaction notes:  
+> PWTOKEN is the one derived from CUP OSBP #2.
 
 > CUP OSBP #3: Response: Secure Plus Token Sale - No Customer/PWCID involved, merchant to manage payment token:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
         <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -3970,7 +4084,7 @@ OSBP UnionPay
 
 > CUP OSBP #4: Request: Secure Plus Sale and add new token to existing customer (with PWCID) - Paywire to manage the customer saved token. Merchant only manages the Customer ID (PWCID):
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -3998,13 +4112,12 @@ OSBP UnionPay
   </PAYMENTREQUEST>
 ```
 
-> CUP OSBP #4 Request transaction notes:
-> 
->  PWCID from CUP OSBP #2.
+> CUP OSBP #4 Request transaction notes:  
+> PWCID from CUP OSBP #2.
 
 > CUP OSBP #4: Response: Secure Plus Sale and add new token to existing customer (with PWCID) - Paywire to manage the customer saved token. Merchant only manage Customer ID (PWCID):
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
         <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -4030,7 +4143,7 @@ OSBP UnionPay
 
 > CUP OSBP #5: Request: Token Sale - with PWCID:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -4058,13 +4171,12 @@ OSBP UnionPay
   </PAYMENTREQUEST>
 ```
 
-> CUP OSBP #5 Request transaction notes:
-> 
->  PWCID from CUP OSBP #2.
+> CUP OSBP #5 Request transaction notes:  
+> PWCID from CUP OSBP #2.
 
 > CUP OSBP #5: Response: Token Sale - with PWCID:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
         <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -4090,7 +4202,7 @@ OSBP UnionPay
 
 > CUP OSBP #6: Request: Non Secure Plus Recurring/Customer Sale - First Transaction:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -4120,7 +4232,7 @@ OSBP UnionPay
 
 > CUP OSBP #6: Response: Non Secure Plus Recurring/Customer Sale - First Transaction:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
         <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -4146,7 +4258,7 @@ OSBP UnionPay
 
 > CUP OSBP #7: Request: Non Secure Plus Recurring/Customer Sale - Subsequent Transaction:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTREQUEST>
      <TRANSACTIONHEADER>
@@ -4175,13 +4287,12 @@ OSBP UnionPay
   </PAYMENTREQUEST>
 ```
 
-> CUP OSBP #7 Request transaction notes:
-> 
->  PWTOKEN and PWUNIQUEID from CUP OSBP #6
+> CUP OSBP #7 Request transaction notes:  
+> PWTOKEN and PWUNIQUEID from CUP OSBP #6
 
 > CUP OSBP #7: Response: Non Secure Plus Recurring/Customer Sale - Subsequent Transaction:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
   <PAYMENTRESPONSE>
         <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -4208,7 +4319,7 @@ The UnionPay OSBP is multilingual and supports the display and processing of mul
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
-| AUTHTOKEN | ✓ | string | The Authentication Token to be used when calling the [OSBP](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#authentication). |  |
+| AUTHTOKEN | ✓ | string | The Authentication Token to be used when calling the [OSBP](#authentication). | |
 | ISCUP | ✓ | string | Must set to TRUE for UnionPay transactions. | `TRUE` |
 | CURRENCY | ✓ | string | Set the transaction currency. | `USD`/`CNY`/`EUR` |
 | LANGUAGE | ✓ | string | Switch language for the CUP OSBP. | `CHS`/`ENG` |
@@ -4217,22 +4328,15 @@ The UnionPay OSBP is multilingual and supports the display and processing of mul
 
 UnionPay Test Cards:
 
-Credit Card: 
+Credit Card:  
+6222821234560017, Phone Number: 86-13012345678  
+Debit:  
+6250946000000016, Phone Number: 852-11112222  
+Exp: 12/33  
+CVV: 123  
+SMS Code: 111111
 
- 6222821234560017, Phone Number: 86-13012345678 
-
- Debit:
-
- 6250946000000016, Phone Number: 852-11112222 
-
- Exp: 12/33 
-
- CVV: 123 
-
- SMS Code: 111111
-
-OSBP Brazil
------------
+## OSBP Brazil
 
 The Brazil OSBP has two fields specific to this payment type:
 
@@ -4241,33 +4345,31 @@ The Brazil OSBP has two fields specific to this payment type:
 | BR_DOCUMENT | ✓ | string | For Brazilians, the expected bank slip document will be C.P.F. or CNPJ - Data format can be 023.472.201-01 or 02347220101. |  |
 | TOTALINSTALLMENTS |  | string | The total number of installment payments for a periodic payment. |  |
 
-OCX Reference
--------------
+# OCX Reference
 
 The Paywire OCX provides a few methods which easily enables an application to communicate with the Paywire API. This can either capture the payment data from an Ingenico reader or using an in-built UI form.
 
 Compatible readers:
 
-*   Ingenico Lane3000
-*   IDTech SRED2
+- Ingenico Lane3000
+- IDTech SRED2
 
-OCX Installation
-----------------
+## OCX Installation
 
 The latest version of the OCX can be downloaded [here](https://project.paywire.com/download.html).
 
 Once downloaded:
 
-*   Run `Install.bat` as Administrator.
+- Run `Install.bat` as Administrator.
 
-**OR**
+  **OR**
+- Run `pwIngOCXSetup.msi` as Administrator.
 
-*   Run `pwIngOCXSetup.msi` as Administrator.
+> The Paywire OCX is now ready to be added to your application.
 
-OCX Using Reader
-----------------
+## OCX Using Reader
 
-```
+```csharp
 private void button1_Click(object sender, EventArgs e)
 {
   var xmlStr = $"<PWTYPE>XML</PWTYPE>
@@ -4285,39 +4387,39 @@ private void button1_Click(object sender, EventArgs e)
 }
 ```
 
-[![Image 3: OCX Reader Process Flowchart](https://project.paywire.com/dbtranz/docs/OSBP/files/images/pwocxflowreaderv1.png)](https://project.paywire.com/dbtranz/docs/OSBP/files/images/pwocxflowreaderv1.png)
+[![OCX Reader Process Flowchart](images/pwocxflowreaderv1.png)](images/pwocxflowreaderv1.png)
 
 To implement the OCX in your application:
 
-1.   Add the `pwIngenicoOCX Control` to your list of UI components, available in the COM Components list once installed.
-2.   Insert the `pwIngenicoOCX Control` in your GUI. This enables you to utilize the `AxpwIngenicoOCX` class containing method `Ingenico_ProcessOnDemandOCX(string pARAS)`
-3.   Bind a button (or otherwise) from your form that calls `axpwIngenicoOCX.Ingenico_ProcessOnDemandOCX(string pARAS)`. An XML string based on the type of payment to be processed needs to be passed to this method.
-4.   The `Ingenico_ProcessOnDemandOCX` method will return an XML string with the results.
+1. Add the `pwIngenicoOCX Control` to your list of UI components, available in the COM Components list once installed.
+2. Insert the `pwIngenicoOCX Control` in your GUI. This enables you to utilize the `AxpwIngenicoOCX` class containing method `Ingenico_ProcessOnDemandOCX(string pARAS)`
+3. Bind a button (or otherwise) from your form that calls `axpwIngenicoOCX.Ingenico_ProcessOnDemandOCX(string pARAS)`. An XML string based on the type of payment to be processed needs to be passed to this method.
+4. The `Ingenico_ProcessOnDemandOCX` method will return an XML string with the results.
 
 To process a transaction:
 
-1.   Click the button (or otherwise) that calls `axpwIngenicoOCX.Ingenico_ProcessOnDemandOCX(string pARAS)`.
-2.   Complete the payment using a reader.
-3.   The OCX will return a response based on the result of the request.
+1. Click the button (or otherwise) that calls `axpwIngenicoOCX.Ingenico_ProcessOnDemandOCX(string pARAS)`.
+2. Complete the payment using a reader.
+3. The OCX will return a response based on the result of the request.
 
 #### Visual Studio 2017 Example:
 
-1.   Install the OCX as explained [here](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#ocx-installation).
-2.   Navigate to the project to which you want to add the OCX.
-3.   Open a Form in a 'Design' view.
-4.   Open your Toolbox, right-click and click "Choose Items".
-5.   Switch to the "COM Components" tab and locate the "pwIngenicoOCX Control" component. If not found you may need to browse for it.
-6.   Tick the "pwIngenicoOCX Control" and it should now be available to use in the Toolbox.
-7.   Add the "pwIngenicoOCX Control" component to your form, along with a button.
-8.   Navigate to view the button code (double-click the button from the design page).
-9.   Modify the button's event handler method to call `axpwIngenicoOCX.Ingenico_ProcessOnDemandOCX(string pARAS)`, passing in the relevant XML request payload in the available parameter.
+1. Install the OCX as explained [here](#ocx-installation).
+2. Navigate to the project to which you want to add the OCX.
+3. Open a Form in a 'Design' view.
+4. Open your Toolbox, right-click and click "Choose Items".
+5. Switch to the "COM Components" tab and locate the "pwIngenicoOCX Control" component. If not found you may need to browse for it.
+6. Tick the "pwIngenicoOCX Control" and it should now be available to use in the Toolbox.
+7. Add the "pwIngenicoOCX Control" component to your form, along with a button.
+8. Navigate to view the button code (double-click the button from the design page).
+9. Modify the button's event handler method to call `axpwIngenicoOCX.Ingenico_ProcessOnDemandOCX(string pARAS)`, passing in the relevant XML request payload in the available parameter.
 
 ### Transaction Processing
 
 > Sale Request Example:
 
-```
-<PWTYPE>XML</PWTYPE>
+```xml
+  <PWTYPE>XML</PWTYPE>
   <TRANSTYPE>SALE</TRANSTYPE>
   <CONNECTTO>COM5</CONNECTTO>
   <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -4330,8 +4432,8 @@ To process a transaction:
 
 > Void Request Example:
 
-```
-<PWTYPE>XML</PWTYPE>
+```xml
+  <PWTYPE>XML</PWTYPE>
   <TRANSTYPE>VOID</TRANSTYPE>
   <CONNECTTO>COM5</CONNECTTO>
   <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -4345,8 +4447,8 @@ To process a transaction:
 
 > Store Token Request Example:
 
-```
-<PWTYPE>XML</PWTYPE>
+```xml
+  <PWTYPE>XML</PWTYPE>
   <TRANSTYPE>STORETOKEN</TRANSTYPE>
   <CONNECTTO>COM5</CONNECTTO>
   <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -4359,8 +4461,8 @@ To process a transaction:
 
 > Token Sale Request Example:
 
-```
-<PWTYPE>XML</PWTYPE>
+```xml
+  <PWTYPE>XML</PWTYPE>
   <TRANSTYPE>TOKENSALE</TRANSTYPE>
   <CONNECTTO>COM5</CONNECTTO>
   <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -4398,7 +4500,7 @@ To process different transaction types, submit the relevant value in parameter `
 | COUNTRY | string | Account Holder's country of residence. |  |
 | COUNTY | string | Account Holder's county of residence. |  |
 | NAME | string | Account Holder's name. |  |
-| ZIP | int | Account Holder's address postal/zip code: See important note on [Zip Codes](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Zip-codes). |  |
+| ZIP | int | Account Holder's address postal/zip code: See important note on [Zip Codes](#Zip-codes). |  |
 | STATE | string | Account Holder's state of residence. |  |
 | EMAIL | string | Account Holder's email address. |  |
 | PHONE | int | Account Holder's contact phone number. |  |
@@ -4418,25 +4520,25 @@ To process different transaction types, submit the relevant value in parameter `
 | PWPASS | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | AMOUNT | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | URL | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| UID |  |  |  | ✓ |  |  |  |  |  |  |  |
-| POSTTIMEOUT |  |  |  |  |  |  |  |  |  |  |  |
-| ISDEBIT |  |  |  |  |  |  |  |  |  |  |  |
-| ISEMVFALLBACK |  |  |  |  |  |  |  |  |  |  |  |
-| ENTRYTIMEOUT |  |  |  |  |  |  |  |  |  |  |  |
-| ALLOWZIP |  |  |  |  |  |  |  |  |  |  |  |
-| INVOICE |  |  |  |  |  |  |  |  |  |  |  |
-| ADDRESS1 |  |  |  |  |  |  |  |  |  |  |  |
-| ADDRESS2 |  |  |  |  |  |  |  |  |  |  |  |
-| CITY |  |  |  |  |  |  |  |  |  |  |  |
-| COUNTRY |  |  |  |  |  |  |  |  |  |  |  |
-| COUNTY |  |  |  |  |  |  |  |  |  |  |  |
-| NAME |  |  |  |  |  |  |  |  |  |  |  |
-| ZIP |  |  |  |  |  |  |  |  |  |  |  |
-| STATE |  |  |  |  |  |  |  |  |  |  |  |
-| EMAIL |  |  |  |  |  |  |  |  |  |  |  |
-| PHONE |  |  |  |  |  |  |  |  |  |  |  |
-| TOKEN |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ |  |  |
-| AUTHCODE |  |  |  |  |  |  |  |  |  |  |  |
+| UID | | | | ✓ | | | | | | | |
+| POSTTIMEOUT | | | | | | | | | | | |
+| ISDEBIT | | | | | | | | | | | |
+| ISEMVFALLBACK | | | | | | | | | | | |
+| ENTRYTIMEOUT | | | | | | | | | | | |
+| ALLOWZIP | | | | | | | | | | | |
+| INVOICE | | | | | | | | | | | |
+| ADDRESS1 | | | | | | | | | | | |
+| ADDRESS2 | | | | | | | | | | | |
+| CITY | | | | | | | | | | | |
+| COUNTRY | | | | | | | | | | | |
+| COUNTY | | | | | | | | | | | |
+| NAME | | | | | | | | | | | |
+| ZIP | | | | | | | | | | | |
+| STATE | | | | | | | | | | | |
+| EMAIL | | | | | | | | | | | |
+| PHONE | | | | | | | | | | | |
+| TOKEN | | | | | | ✓ | ✓ | ✓ | ✓ | | |
+| AUTHCODE | | | | | | | | | | | |
 
 ### OCX Responses using Reader
 
@@ -4446,11 +4548,10 @@ To process different transaction types, submit the relevant value in parameter `
 | --- | --- | --- | --- |
 | 701 | CONNECT ERROR | Returned when a reader is not connected via the method provided in the `CONNECTTO` parameter. | `<RESULT>ERROR</RESULT>` `<ERRORCODE>701</ERRORCODE>` `<ERRORMESSAGE>CONNECT ERROR</ERRORMESSAGE>` |
 
-OCX Using Form
---------------
+## OCX Using Form
 
-```
-public partial class Form1 : Form
+```csharp
+    public partial class Form1 : Form
     {
         public Form1()
         {
@@ -4473,34 +4574,36 @@ public partial class Form1 : Form
     }
 ```
 
-[![Image 4: OCX Form Process Flowchart](https://project.paywire.com/dbtranz/docs/OSBP/files/images/pwocxflowformv1.png)](https://project.paywire.com/dbtranz/docs/OSBP/files/images/pwocxflowformv1.png)
+[![OCX Form Process Flowchart](images/pwocxflowformv1.png)](images/pwocxflowformv1.png)
 
 To implement the OCX in your application:
 
-1.   Add the `pwIngenicoOCX Control` to your list of UI components, available in the COM Components list once installed.
-2.   Insert the `pwIngenicoOCX Control` in your GUI. This enables you to utilize the `AxpwIngenicoOCX` class containing method `Ocx_Init(string pARAS)`.
-3.   Bind a button (or otherwise) from your form that calls `axpwIngenicoOCX.Ocx_Init(string pARAS)`. An XML string based on the type of payment to be processed needs to be passed to this method.
-4.   Add an event handler method for `AxpwIngenicoOCXLib._DpwIngenicoOCXEvents_DialogTransEventEvent`, which will include `responsMsg` as the XML payment response.
+1. Add the `pwIngenicoOCX Control` to your list of UI components, available in the COM Components list once installed.
+2. Insert the `pwIngenicoOCX Control` in your GUI. This enables you to utilize the `AxpwIngenicoOCX` class containing method `Ocx_Init(string pARAS)`.
+3. Bind a button (or otherwise) from your form that calls `axpwIngenicoOCX.Ocx_Init(string pARAS)`. An XML string based on the type of payment to be processed needs to be passed to this method.
+4. Add an event handler method for `AxpwIngenicoOCXLib._DpwIngenicoOCXEvents_DialogTransEventEvent`, which will include `responsMsg` as the XML payment response.
 
 To process a transaction:
 
-1.   Click the button (or otherwise) that calls `axpwIngenicoOCX.Ocx_Init(string pARAS)`.
-2.   Click the `AxpwIngenicoOCX` control on your form to pull up the OCX form.
-3.   Populate the fields on the OCX form and click to process.
-4.   The OCX will return a response based on the result of the request that is captured by your event handler.
+1. Click the button (or otherwise) that calls `axpwIngenicoOCX.Ocx_Init(string pARAS)`.
+2. Click the `AxpwIngenicoOCX` control on your form to pull up the OCX form.
+3. Populate the fields on the OCX form and click to process.
+4. The OCX will return a response based on the result of the request that is captured by your event handler.
+
+> It is best to hide the `AxpwIngenicoOCX` control on your form until the `Ocx_Init(string pARAS)` method is successfully called.
 
 #### Visual Studio 2017 Example:
 
-1.   Install the OCX as explained [here](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#ocx-installation).
-2.   Navigate to the project to which you want to add the OCX.
-3.   Open a Form in a 'Design' view.
-4.   Open your Toolbox, right-click and click "Choose Items".
-5.   Switch to the "COM Components" tab and locate the "pwIngenicoOCX Control" component. If not found you may need to browse for it.
-6.   Tick the "pwIngenicoOCX Control" and it should now be available to use in the Toolbox.
-7.   Add the "pwIngenicoOCX Control" component to your form, along with a button.
-8.   Navigate to view the button code (double-click the button from the design page).
-9.   Modify the button's event handler method to call `axpwIngenicoOCX.Ocx_Init(string pARAS)`, passing in the relevant XML request payload in the available parameter.
-10.   If using the UI form (`Ocx_Init`), add an event handler for `AxpwIngenicoOCXLib._DpwIngenicoOCXEvents_DialogTransEventEvent` to handle the OCX response.
+1. Install the OCX as explained [here](#ocx-installation).
+2. Navigate to the project to which you want to add the OCX.
+3. Open a Form in a 'Design' view.
+4. Open your Toolbox, right-click and click "Choose Items".
+5. Switch to the "COM Components" tab and locate the "pwIngenicoOCX Control" component. If not found you may need to browse for it.
+6. Tick the "pwIngenicoOCX Control" and it should now be available to use in the Toolbox.
+7. Add the "pwIngenicoOCX Control" component to your form, along with a button.
+8. Navigate to view the button code (double-click the button from the design page).
+9. Modify the button's event handler method to call `axpwIngenicoOCX.Ocx_Init(string pARAS)`, passing in the relevant XML request payload in the available parameter.
+10. If using the UI form (`Ocx_Init`), add an event handler for `AxpwIngenicoOCXLib._DpwIngenicoOCXEvents_DialogTransEventEvent` to handle the OCX response.
 
 ### Transaction Types
 
@@ -4519,7 +4622,7 @@ Simply submit the relevant value in `PWTRANSACTIONTYPE`, along with the required
 
 > One-Time-Sale Request Example:
 
-```
+```xml
 <PAYMENTREQUEST>
   <TRANSACTIONHEADER>
     <PWVERSION>3</PWVERSION>
@@ -4561,8 +4664,8 @@ Simply submit the relevant value in `PWTRANSACTIONTYPE`, along with the required
 | ADDRESS1 |  | string | Account Holder's primary address. |  |
 | ADDRESS2 |  | string | Account Holder's secondary address. |  |
 | CITY |  | string | Account Holder's city of residence. |  |
-| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#convenience-fees). |  |
-| ZIP |  | string | Account Holder's address postal/zip code. See important note on [Zip Codes](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Zip-codes). |  |
+| STATE | (✓) | string | Account Holder's state of residence. Required if configured with [Convenience Fees](#convenience-fees). |  |
+| ZIP |  | string | Account Holder's address postal/zip code. See important note on [Zip Codes](#Zip-codes). |  |
 | COUNTRY |  | string | Account Holder's country of residence. |  |
 | PRIMARYPHONE |  | string | Account Holder's primary phone number. |  |
 | WORKPHONE |  | string | Account Holder's work phone number. |  |
@@ -4579,7 +4682,7 @@ Simply submit the relevant value in `PWTRANSACTIONTYPE`, along with the required
 
 > Periodic Sale Request Example:
 
-```
+```xml
 <?xml version="1.0"?>
 <PAYMENTREQUEST>
   <TRANSACTIONHEADER>
@@ -4609,20 +4712,20 @@ Simply submit the relevant value in `PWTRANSACTIONTYPE`, along with the required
 </PAYMENTREQUEST>
 ```
 
-In order to create a Periodic setup, simply include the `<RECURRING>` block in addition to the [One-Time-Sale parameters](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#ocx-one-time-sale).
+In order to create a Periodic setup, simply include the `<RECURRING>` block in addition to the [One-Time-Sale parameters](#ocx-one-time-sale).
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
 | STARTON | ✓ | Date | Date the first payment must be charged. | `mm/dd/yyyy hh:mm:ss a`. |
-| FREQUENCY | ✓ | string | The frequency with which periodic payments are charged. | `W`: Weekly `B`: Bi-weekly `M`: Monthly `H`: Semi-monthly `Q`: Quarterly `S`: Semi-annual `Y`: Yearly |
+| FREQUENCY | ✓ | string | The frequency with which periodic payments are charged. | `W`: Weekly; `B`: Bi-weekly; `M`: Monthly; `H`: Semi-monthly; `Q`: Quarterly; `S`: Semi-annual; `Y`: Yearly |
 | PAYMENTS | ✓ | int | Number of payments to process until the periodic setup is expired. | `1/999` |
-| EMAIL |  | string | Account Holder's email address. Required either in the XML payload to the `Ocx_Init` method or submitted via the form. |  |
+| EMAIL | | string | Account Holder's email address. Required either in the XML payload to the `Ocx_Init` method or submitted via the form. | |
 
 ### OCX Store Token
 
 > Store Token Request Example:
 
-```
+```xml
 <PAYMENTREQUEST>
   <TRANSACTIONHEADER>
     <PWVERSION>3</PWVERSION>
@@ -4661,7 +4764,7 @@ In order to create a Periodic setup, simply include the `<RECURRING>` block in a
 | PWINVOICENUMBER |  | string | The merchant's unique invoice number associated with this transaction. If not submitted, this will be generated by the gateway and returned in the XML response. | 0/60 |
 | FIRSTNAME |  | string | Account Holder's first name. |  |
 | LASTNAME |  | string | Account Holder's last name. |  |
-| ZIP |  | string | Account Holder's address postal/zip code. See important note on [Zip Codes](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#Zip-codes). |  |
+| ZIP |  | string | Account Holder's address postal/zip code. See important note on [Zip Codes](#Zip-codes). |  |
 | STATE |  | string | Account Holder's state of residence. |  |
 | EMAIL |  | string | Account Holder's email address. |  |
 | PWMEDIA | ✓ | string | Defines the payment method. | `CC`, `ECHECK` |
@@ -4671,7 +4774,7 @@ In order to create a Periodic setup, simply include the `<RECURRING>` block in a
 
 > Token Sale Request Example:
 
-```
+```xml
 <PAYMENTREQUEST>
   <TRANSACTIONHEADER>
     <PWVERSION>3</PWVERSION>
@@ -4700,15 +4803,15 @@ To process a Sale for a pre-existing card, account, or customer, include the `PW
 
 | Parameter | Required | Type | Description | Validation |
 | --- | --- | --- | --- | --- |
-| PWTOKEN | ✓ | string | Can either represent a Card Token or the Paywire Customer ID |  |
-| POSINDICATOR |  | string | Used in conjunction with Token Sales to apply Convenience Fees or Cash Discount for periodic payments handled outside Paywire. Submit this in the `TRANSACTIONHEADER` block. | `C`: Regular Token Sale `I`: First Payment of a Periodic Plan `R`: Subsequent Periodic Payment `T`: Last Payment of a Periodic Plan `P`: Periodic Payment |
-| PWADJAMOUNT |  | decimal | Adjustment amount. Used to set the Convenience Fee amount to be charged for this transaction. Allowed only when submitted with `POSINDICATOR` set to `P`. Submitting amounts larger than that configured for the merchant will be ignored. | `>0` |
+| PWTOKEN | ✓ | string | Can either represent a Card Token or the Paywire Customer ID | |
+| POSINDICATOR | | string | Used in conjunction with Token Sales to apply Convenience Fees or Cash Discount for periodic payments handled outside Paywire. Submit this in the `TRANSACTIONHEADER` block. | `C`: Regular Token Sale; `I`: First Payment of a Periodic Plan; `R`: Subsequent Periodic Payment; `T`: Last Payment of a Periodic Plan; `P`: Periodic Payment |
+| PWADJAMOUNT | | decimal | Adjustment amount. Used to set the Convenience Fee amount to be charged for this transaction. Allowed only when submitted with `POSINDICATOR` set to `P`. Submitting amounts larger than that configured for the merchant will be ignored. | `>0` |
 
 ### OCX Responses using Form
 
 > One-Time-Sale Approved Response Example:
 
-```
+```xml
 <PAYMENTRESPONSE>
   <RESULT>APPROVAL</RESULT>
   <BATCHID>1</BATCHID>
@@ -4735,7 +4838,7 @@ To process a Sale for a pre-existing card, account, or customer, include the `PW
 
 > Periodic Sale Approved Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
   <RESULT>APPROVAL</RESULT>
@@ -4757,7 +4860,7 @@ To process a Sale for a pre-existing card, account, or customer, include the `PW
 
 > Token Sale Approved Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
   <RESULT>APPROVAL</RESULT>
@@ -4784,7 +4887,7 @@ To process a Sale for a pre-existing card, account, or customer, include the `PW
 
 > Declined Response Example:
 
-```
+```xml
 <PAYMENTRESPONSE>
   <RESULT>DECLINED</RESULT>
   <RESTEXT>CVV2 Mismatch</RESTEXT>
@@ -4806,7 +4909,7 @@ To process a Sale for a pre-existing card, account, or customer, include the `PW
 
 > Error Response Example:
 
-```
+```xml
 <PAYMENTRESPONSE>
   <RESULT>ERROR</RESULT>
   <RESTEXT>CONNECTION ERROR 0</RESTEXT>
@@ -4818,31 +4921,31 @@ Much like the API, the OCX will return with an XML response containing `RESULT` 
 | Response Parameter | Description | Options |
 | --- | --- | --- |
 | RESULT | Describes the result of the transaction request. | `APPROVAL`, `SUCCESS`, `DECLINED`, `ERROR` |
-| RESTEXT | Described why the transaction has returned an error or was declined. Not returned when `RESULT` is `APPROVAL` or `SUCCESS`. |  |
+| RESTEXT | Described why the transaction has returned an error or was declined. Not returned when `RESULT` is `APPROVAL` or `SUCCESS`. | |
 
-Errors
-------
+# Errors
 
-Convenience Fees
-----------------
+> If transactions are declined by the processor, the Paywire gateway will forward the error message from the processor in the `RESTEXT` XML parameter.
+
+# Convenience Fees
 
 Paywire also offers a Convenience Fee solution with all integration options, wherein customers are charged a fixed fee per transaction, significantly cutting down merchants' processing costs.
 
 For enrolled merchants, this is configured on the gateway by Paywire and will require that `STATE` is submitted with each payment. There are a few U.S. states that do not allow convenience fees. The gateway will by default assess a Convenience Fee if the `STATE` submitted is not one these.
 
-The [Paywire OSBP](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#osbp-reference) will display the below box throughout if the `STATE` submitted in the request is found to be a _"Fee-State"_.
+The [Paywire OSBP](#osbp-reference) will display the below box throughout if the `STATE` submitted in the request is found to be a *"Fee-State"*.
 
-[![Image 5: OSBP CF Box](https://project.paywire.com/dbtranz/docs/OSBP/files/images/osbp_cfbox.png)](https://project.paywire.com/dbtranz/docs/OSBP/files/images/osbp_cfbox.png)
+[![OSBP CF Box](images/osbp_cfbox.png)](images/osbp_cfbox.png)
 
 The message at the bottom is configurable in the VPOS merchant admin page.
 
 A Convenience Fee breakdown is displayed on the Payment Form:
 
-[![Image 6: OSBP CF Breakdown](https://project.paywire.com/dbtranz/docs/OSBP/files/images/osbp_cfbreakdown.png)](https://project.paywire.com/dbtranz/docs/OSBP/files/images/osbp_cfbreakdown.png)
+[![OSBP CF Breakdown](images/osbp_cfbreakdown.png)](images/osbp_cfbreakdown.png)
 
 > Approved Response Example:
 
-```
+```xml
 <PAYMENTRESPONSE>
 ...
     <AMOUNT>110.00</AMOUNT>
@@ -4857,15 +4960,14 @@ The OSBP and API responses will also include the Convenience Fee breakdown where
 
 Two parameters are provided to override the setup via OSBP, API and OCX:
 
-1.   `DISABLECF` - disables applying a 'Convenience Fee' for a given transaction.
-2.   `ADJTAXRATE` - overrides the configured Tax Rate to the submitted value.
+1. `DISABLECF` - disables applying a 'Convenience Fee' for a given transaction.
+2. `ADJTAXRATE` - overrides the configured Tax Rate to the submitted value.
 
-Merchant-Managed Periodic Billing
----------------------------------
+## Merchant-Managed Periodic Billing
 
 > First Sale Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
    <TRANSACTIONHEADER>
@@ -4890,7 +4992,7 @@ Merchant-Managed Periodic Billing
 
 > First Sale Response Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
   <RESULT>APPROVAL</RESULT>
@@ -4920,13 +5022,15 @@ This ensures that in case the Convenience Fee configured for a given merchant ch
 
 The following outlines the steps that can be taken for each Periodic Billing Plan:
 
-1.   The merchant submits a [One-Time-Sale](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-one-time-sale) request (that includes `REQUESTTOKEN` set to `TRUE` if not using a card).
-2.   The merchant stores the `PWADJAMOUNT` and `PWTOKEN` from the response to be used later.
-3.   In the subsequent sales, the merchant submits a [Token Sale](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-token-sale) including the `PWADJAMOUNT` and `PWTOKEN` tags with the respective values stored in (2), along with a `POSINDICATOR` of `P`.
+1. The merchant submits a [One-Time-Sale](#api-one-time-sale) request (that includes `REQUESTTOKEN` set to `TRUE` if not using a card).
+2. The merchant stores the `PWADJAMOUNT` and `PWTOKEN` from the response to be used later.
+3. In the subsequent sales, the merchant submits a [Token Sale](#api-token-sale) including the `PWADJAMOUNT` and `PWTOKEN` tags with the respective values stored in (2), along with a `POSINDICATOR` of `P`.
+
+> If `PWADJAMOUNT` was returned as `0.00` in (2), submit `DISABLECF` set to `TRUE` instead of the `PWADJAMOUNT` tag. This ensures that if the customer's billing state is changed, the periodic plan's Convenience Fee is not.
 
 > Subsequent Sale Request Example:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTREQUEST>
   <TRANSACTIONHEADER>
@@ -4948,11 +5052,9 @@ The following outlines the steps that can be taken for each Periodic Billing Pla
 </PAYMENTREQUEST>
 ```
 
-Digital Wallet
---------------
+# Digital Wallet
 
-Apple Pay
----------
+## Apple Pay
 
 ### Apple Pay Introduction
 
@@ -4964,7 +5066,7 @@ Payscout's Apple Pay integration supports the major card networks in the United 
 
 ### Apple Pay Integration with OSBP
 
-Apple Pay can be enabled for our hosted payment page solution - [_OSBP_](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#osbp-reference).
+Apple Pay can be enabled for our hosted payment page solution - [*OSBP*](#osbp-reference).
 
 No addition dev work is required for any merchants using the OSBP solution, the Apple Pay option will be added to the OSBP payment page and will show up when the user's browser and device meet the Apple Pay requirement.
 
@@ -4972,11 +5074,110 @@ To enable Apple Pay for the OSBP, please send a request to [support@payscout.com
 
 ### Apple Pay Integration with API
 
+If your website or payment application is not integrated with the OSBP solution, you can integrate Apple Pay with our transaction API. Payscout supports two types of API integration:
+
+- **Direct Merchant Integration:** for merchants who accept Apple Pay on their own website. You set up your own Apple Pay Merchant ID and certificates, decrypt the Apple Pay payment token on your server, and send the decrypted payment data to Payscout. Because you handle decrypted payment data, your environment must be PCI DSS compliant.
+- **ISV Integration:** for software platforms (ISVs) that offer Apple Pay to the merchants they serve. The ISV registers its merchants with Apple as a Payment Platform Integrator and sets Payscout as the party that decrypts the payment data. The ISV passes the encrypted payment token to Payscout unchanged, and Payscout decrypts and processes it. The ISV's merchants do not need their own Apple Developer accounts or certificates.
+
+If you accept payments only for your own business, use the Direct Merchant Integration. If you provide a payment platform for other merchants, use the ISV Integration.
+
+To get started with either integration, please send a request to [support@payscout.com](mailto:support@payscout.com) and our technical support team will help with the integration.
+
+### Apple Pay Integration with API: Direct Merchant Integration
+
+In this integration, you manage your own Apple Pay certificates, decrypt the Apple Pay payment token on your server, and send the decrypted payment data to Payscout.
+
+**The requirements for using Apple Pay on your website:**
+
+1. Your website must comply with Apple's [Acceptable Use Guidelines for Apple Pay on the Web](https://developer.apple.com/apple-pay/acceptable-use-guidelines-for-websites/) and include a privacy statement.
+2. You must be enrolled in the Apple Developer Program. Registering and verifying domains requires an Account Holder or Admin role. For more information, see [Configuring Your Environment](https://developer.apple.com/documentation/applepayontheweb/configuring-your-environment).
+3. Create an Apple Pay Merchant ID in your Apple Developer account.
+4. Create a Payment Processing Certificate for your Merchant ID. You keep the private key and are responsible for renewing the certificate before it expires.
+5. Create a Merchant Identity Certificate. Your server uses it to request Apple Pay payment sessions.
+6. Register and verify every domain that will display Apple Pay by hosting Apple's domain verification file at `/.well-known/apple-developer-merchantid-domain-association`.
+7. All pages that include Apple Pay must be served over HTTPS with a valid SSL certificate and TLS 1.2 or later. Your server must be able to reach Apple Pay's servers. If your site is behind a firewall, allow Apple's IP addresses for domain verification. For more information, see [Setting Up Your Server](https://developer.apple.com/documentation/applepayontheweb/setting-up-your-server).
+8. For design guidance, see [Human Interface Guidelines: Apple Pay](https://developer.apple.com/design/human-interface-guidelines/apple-pay).
+
+> Generate Paywire API Request Using Decrypted Payload:
+
+```xml
+    <PAYMENTREQUEST>
+    <TRANSACTIONHEADER>
+        <PWVERSION>3</PWVERSION>
+        <PWCLIENTID>{clientId}</PWCLIENTID>
+        <PWKEY>{key}</PWKEY>
+        <PWUSER>{username}</PWUSER>
+        <PWPASS>{password}</PWPASS>
+        <PWTRANSACTIONTYPE>SALE</PWTRANSACTIONTYPE>
+        <PWSALEAMOUNT>10</PWSALEAMOUNT>
+        <PWINVOICENUMBER>0987654321234567890</PWINVOICENUMBER>
+    </TRANSACTIONHEADER>
+    <CUSTOMER>
+        <PWMEDIA>CC</PWMEDIA>
+        <CARDNUMBER>{decrypted_DPAN}</CARDNUMBER>
+        <EXP_MM>{decrypted_exp_month}</EXP_MM>
+        <EXP_YY>{decrypted_exp_year}</EXP_YY>
+        <COMPANYNAME>The Company</COMPANYNAME>
+        <FIRSTNAME>John</FIRSTNAME>
+        <LASTNAME>Doe</LASTNAME>
+        <EMAIL>jd@example.com</EMAIL>
+        <ADDRESS1>1 The Street</ADDRESS1>
+        <CITY>New York</CITY>
+        <STATE>NY</STATE>
+        <ZIP>12345</ZIP>
+        <COUNTRY>US</COUNTRY>
+        <PRIMARYPHONE>1234567890</PRIMARYPHONE>
+        <WORKPHONE>1234567890</WORKPHONE>
+    </CUSTOMER>
+    <DIGITALWALLET>
+        <DWTYPE>A</DWTYPE>
+        <ISTDES>TRUE</ISTDES>
+        <CAVV>{cryptogram_data}</CAVV>
+        <ECI>{eci_data}</ECI>
+    </DIGITALWALLET>
+    </PAYMENTREQUEST>
+```
+
+**Transaction flow:**
+
+1. A shopper pays with Apple Pay on your website.
+2. Apple encrypts the payment token using your Payment Processing Certificate.
+3. Your server verifies the token's signature and decrypts it with your private key, following Apple's [Payment Token Format Reference](https://developer.apple.com/documentation/passkit/payment-token-format-reference).
+4. Your server sends the decrypted payment data to Payscout's Paywire transaction API: the DPAN (as `CARDNUMBER`), DPAN expiration date (`EXP_MM` and `EXP_YY`) will be sent as the card info, payment cryptogram (`CAVV`), and `ECI` (when present) as shown in the field reference of [*Digital Wallet Data Group*](#api-digital-wallet-group)
+5. Payscout processes the payment through the card network.
+
+Because you handle decrypted payment data, your environment must be PCI DSS compliant. Never decrypt the token in the browser, and never log the token, DPAN, cryptogram, or private key.
+
+### Apple Pay Integration with API: ISV Integration
+
+In this integration, the ISV registers its merchants with Apple and sets Payscout as the party that decrypts the Apple Pay payment data. The ISV passes the encrypted payment token to Payscout unchanged, and Payscout decrypts and processes it.
+
+> Example merchant registration request:
+
+```xml
+      {
+        "partnerInternalMerchantIdentifier": "ISV-MERCHANT-123",
+        "partnerMerchantName": "Example Merchant",
+        "domainNames": ["payments.example.com"],
+        "encryptTo": "{PAYSCOUT_APPLE_PAY_MERCHANT_ID}"
+      }
+```
+
+**The requirements for the ISV:**
+
+1. The ISV must apply to Apple and be approved for access to the Apple Pay Web Merchant Registration API as a Payment Platform Integrator. For more information, see [Apple Pay Web Merchant Registration API](https://developer.apple.com/documentation/applepaywebmerchantregistrationapi) and [Applying to Use the Registration API and Configuring IDs](https://developer.apple.com/documentation/applepaywebmerchantregistrationapi/applying-to-use-the-registration-api-and-configuring-ids).
+2. The ISV holds its own Platform Integrator ID and identity certificate.
+3. The ISV handles the full Apple Pay on the web integration: registering each merchant, managing merchant domains, and running the Apple Pay payment session.
+4. When registering each merchant with Apple, the ISV sends the standard details: its internal merchant ID, the merchant name, and the merchant's domains.
+5. In the `encryptTo` field, the ISV enters the Apple Pay Merchant ID provided by Payscout. For more information, see [RegisterMerchantRequest](https://developer.apple.com/documentation/applepaywebmerchantregistrationapi/registermerchantrequest).
+6. Every website that displays Apple Pay must comply with Apple's [Acceptable Use Guidelines for Apple Pay on the Web](https://developer.apple.com/apple-pay/acceptable-use-guidelines-for-websites/) and include a privacy statement.
+7. All pages that include Apple Pay must be served over HTTPS with a valid SSL certificate and TLS 1.2 or later. For more information, see [Setting Up Your Server](https://developer.apple.com/documentation/applepayontheweb/setting-up-your-server).
+8. For design guidance, see [Human Interface Guidelines: Apple Pay](https://developer.apple.com/design/human-interface-guidelines/apple-pay).
+
 > Adding Apple Pay Payload to the Paywire API Request:
 
-    
-```
-<PAYMENTREQUEST>
+```xml
+    <PAYMENTREQUEST>
     <TRANSACTIONHEADER>
         <PWVERSION>3</PWVERSION>
         <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -5003,39 +5204,63 @@ To enable Apple Pay for the OSBP, please send a request to [support@payscout.com
     </CUSTOMER>
     <DIGITALWALLET>
         <DWTYPE>A</DWTYPE>
-        <DWPAYLOAD>{YOUR_PAYLOAD_FROM_DIGITALWALLET_Base64Encoded}</DWPAYLOAD>
+        <DWPAYLOAD>{PAYLOAD_FROM_DIGITALWALLET_Base64Encoded}</DWPAYLOAD>
     </DIGITALWALLET>
     </PAYMENTREQUEST>
 ```
 
-  
-If your website or payment application is not integrated with the OSBP solution, Apple Pay can also be integrated with our transaction API.
+> Required Apple Pay DWPAYLOAD structure (Base64-encode before adding it to the request):
 
-To implement the Apple Pay with API, please send a request to [support@payscout.com](mailto:support@payscout.com) and our technical support will help with the integration.
+```xml
+  {
+    "token": {
+      "paymentData": {
+        "version": "",
+        "data": "",
+        "signature": "",
+        "header": {
+          "ephemeralPublicKey": "",
+          "publicKeyHash": "",
+          "transactionId": ""
+        }
+      },
+      "paymentMethod": {
+        "displayName": "",
+        "network": "",
+        "type": ""
+      },
+      "transactionIdentifier": ""
+    }
+  }
+```
 
-The requirements for using Apple Pay on your website:
+**Transaction flow:**
 
-1.   Your website must comply with the Apple Pay guidelines. For more information, see Acceptable Use Guidelines for [Apple Pay on the Web](https://developer.apple.com/apple-pay/acceptable-use-guidelines-for-websites/).
-2.   You must have an Apple Developer Account and complete the registration. For more information, see [Configuring Your Environment](https://developer.apple.com/documentation/apple_pay_on_the_web/configuring_your_environment).
-3.   All pages that include Apple Pay must be served over HTTPS. For more information, see [Setting Up Your Server](https://developer.apple.com/documentation/apple_pay_on_the_web/setting_up_your_server). 
-4.   For design guidance, see [Human Interface Guidelines > Apple Pay](https://developer.apple.com/design/human-interface-guidelines/apple-pay/overview/introduction/).
+1. A shopper pays with Apple Pay on a payment portal hosted by the ISV.
+2. Apple encrypts the payment token using the Payment Processing Certificate tied to the Payscout Apple Pay Merchant ID.
+3. The ISV receives an encrypted payload that it cannot decrypt.
+4. The ISV passes the payload, unchanged, with the transaction request to Payscout's transaction API, **Base64 encoded** in the `DWPAYLOAD` field.
+5. Payscout decrypts the payload with its private key, extracts the DPAN, cryptogram, and ECI, and processes the payment through the card network.
 
-The supported authorization methods for Apple Pay transactions will be the same as the [_API Sale Transactions_](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-one-time-sale).
+To obtain the Payscout Apple Pay Merchant ID for the `encryptTo` field, please send a request to [support@payscout.com](mailto:support@payscout.com).
+
+The supported authorization methods for Apple Pay transactions will be the same as the [*API Sale Transactions*](#api-one-time-sale).
 
 To send the Apple Pay payload for a transaction request (see examples on the right side):
 
-1.   Utilize the similar request message as the [_API Sale Transactions_](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-one-time-sale).
-2.   Set `PWMEDIA` to `CC`.
-3.   Remove the `CARDNUMBER`, `EXP_MM`, `EXP_YY`, `CVV2` fields and add the `DIGITALWALLET` group to the transaction request. For field reference: [_Digital Wallet Data Group_](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-digital-wallet-group)
-4.   Set `DWTYPE` to `A`.
-5.   Fill in the encrypted payload to the `DWPAYLOAD` field.
+1. Utilize the similar request message as the [*API Sale Transactions*](#api-one-time-sale).
+2. Set `PWMEDIA` to `CC`.
+3. Remove the `CARDNUMBER`, `EXP_MM`, `EXP_YY`, `CVV2` fields and add the `DIGITALWALLET` group to the transaction request. For field reference: [*Digital Wallet Data Group*](#api-digital-wallet-group)
+4. Set `DWTYPE` to `A`.
+5. Fill in the **Base64 encoded** payload to the `DWPAYLOAD` field.
 
 The Paywire transaction API will decrypt the payload and process the transaction. The card brand type, last four of the card number and other transaction details will be returned the same way as the regular transactions.
 
 The billing address are not mandatory by default, however we could make certain fields mandatory based on your use case.
 
-Google Pay™
------------
+We currently do not support processing the tokens generated from digital wallets. If a token is received with the digital wallet indicator `DWTYPE`, it should not be saved.
+
+## Google Pay™
 
 ### Google Pay™ Introduction
 
@@ -5047,7 +5272,7 @@ Payscout's Google Pay integration supports the major card networks in the United
 
 ### Google Pay™ Integration with OSBP
 
-Google Pay can be enabled for our hosted payment page solution - [_OSBP_](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#osbp-reference).
+Google Pay can be enabled for our hosted payment page solution - [*OSBP*](#osbp-reference).
 
 No addition dev work is required for any merchants using the OSBP solution, the Google Pay option will be added to the OSBP payment page and will show up when the user's browser and device meet the Google Pay requirement.
 
@@ -5059,22 +5284,20 @@ To enable Google Pay for the OSBP, please reach out to [support@payscout.com](ma
 
 > Google Pay Request:
 
-  
-```
-const tokenizationSpecification = {
+```xml
+  const tokenizationSpecification = {
     type: 'PAYMENT_GATEWAY',
     parameters: {
     'gateway': 'payscout',
-    'gatewayMerchantId': 'YOUR_GATEWAY_PWCLIENTID'
+    'gatewayMerchantId': 'STG_PWCLIENTID'
     }
    };
 ```
 
 > Adding Google Pay Payload to the Paywire API Request:
 
-  
-```
-<PAYMENTREQUEST>
+```xml
+  <PAYMENTREQUEST>
   <TRANSACTIONHEADER>
       <PWVERSION>3</PWVERSION>
       <PWCLIENTID>{clientId}</PWCLIENTID>
@@ -5101,44 +5324,65 @@ const tokenizationSpecification = {
   </CUSTOMER>
   <DIGITALWALLET>
       <DWTYPE>G</DWTYPE>
-      <DWPAYLOAD>{YOUR_PAYLOAD_FROM_DIGITALWALLET_Base64Encoded}</DWPAYLOAD>
+      <DWPAYLOAD>{PAYLOAD_FROM_DIGITALWALLET_Base64Encoded}</DWPAYLOAD>
   </DIGITALWALLET>
   </PAYMENTREQUEST>
+```
+
+> Required Google Pay DWPAYLOAD structure (Base64-encode before adding it to the request):
+
+```xml
+  {
+    "apiVersionMinor": 0,
+    "apiVersion": 2,
+    "paymentMethodData": {
+      "description": "Discover •••• 1234",
+      "tokenizationData": {
+        "type": "PAYMENT_GATEWAY",
+        "token": "......."
+      },
+      "type": "CARD",
+      "info": {
+        "cardNetwork": "DISCOVER",
+        "cardDetails": "1234"
+      }
+    }
+  }
 ```
 
 If your website or payment application is not integrated with the OSBP solution, Google Pay can also be integrated with our transaction API.
 
 To implement the Google Pay with API, please send a request to [support@payscout.com](mailto:support@payscout.com) and our technical support will help with the integration.
 
-Please also refer to Google's documentation: [https://developers.google.com/pay/api/web/overview](https://developers.google.com/pay/api/web/overview) for more integration details.
+Please also refer to [Google Pay API Documentation](https://developers.google.com/pay/api/web/overview) and [Google Pay and Wallet API Acceptance Use Policy](https://payments.developers.google.com/terms/aup) for more integration details.
 
-To request Google Pay token with Payscout, follow the instructions on [Step 2 Request a payment token for your payment provider](https://developers.google.com/pay/api/web/guides/tutorial#tokenization), please make sure to use `payscout` for the `gateway`field and your gateway `PWCLIENTID` for `gatewayMerchantId`, see examples in the code block on the right side (Google Pay Request).
+To request Google Pay token with Payscout, follow the instructions on [Step 2 Request a payment token for your payment provider](https://developers.google.com/pay/api/web/guides/tutorial#tokenization), please make sure to use `payscout` for the `gateway`field and `STG_PWCLIENTID` (staging) / `PRD_PWCLIENTID` (production) for `gatewayMerchantId`, see examples in the code block on the right side (Google Pay Request).
 
 The Google Pay integration must follow Google's brand guidelines as defined here: [https://developers.google.com/pay/api/web/guides/brand-guidelines](https://developers.google.com/pay/api/web/guides/brand-guidelines)
 
-The supported authorization methods for Google Pay transactions will be the same as the [_API Sale Transactions_](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-one-time-sale).
+The supported authorization methods for Google Pay transactions will be the same as the [*API Sale Transactions*](#api-one-time-sale).
 
 To send the Google Pay payload for a transaction request, (see examples on the right side):
 
-1.   Utilize the similar request message as the [_API Sale Transactions_](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-one-time-sale).
-2.   Set `PWMEDIA` to `CC`.
-3.   Remove the `CARDNUMBER`, `EXP_MM`, `EXP_YY`, `CVV2` fields and add the `DIGITALWALLET` group to the transaction request. For field reference: [_Digital Wallet Data Group_](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#api-digital-wallet-group)
-4.   Set `DWTYPE` to `G`.
-5.   Fill in the encrypted payload to the `DWPAYLOAD` field.
+1. Utilize the similar request message as the [*API Sale Transactions*](#api-one-time-sale).
+2. Set `PWMEDIA` to `CC`.
+3. Remove the `CARDNUMBER`, `EXP_MM`, `EXP_YY`, `CVV2` fields and add the `DIGITALWALLET` group to the transaction request. For field reference: [*Digital Wallet Data Group*](#api-digital-wallet-group)
+4. Set `DWTYPE` to `G`.
+5. Fill in the **Base64 encoded** payload to the `DWPAYLOAD` field.
 
 The Paywire transaction API will decrypt the payload and process the transaction. The card brand type, last four of the card number and other transaction details will be returned the same way as the regular transactions.
 
 The billing address are not mandatory by default, however we could make certain fields mandatory based on your use case.
 
+We currently do not support processing the tokens generated from digital wallets. If a token is received with the digital wallet indicator `DWTYPE`, it should not be saved.
+
 If you want to enable Google Pay on your Android application, please send a request to [support@payscout.com](mailto:support@payscout.com) and also refer to Google's documentation: [https://developers.google.com/pay/api/android/overview](https://developers.google.com/pay/api/android/overview)
 
 If would like to enable 3DS for PAN_ONLY credentials returned via the Google Pay API for your merchant account, please send a request to [support@payscout.com](mailto:support@payscout.com) for availability and our support team will enable it for the merchant account.
 
-Appendix
---------
+# Appendix
 
-AVS Codes
----------
+## AVS Codes
 
 The following are the possible values returned in the `AVSCODE` XML parameter:
 
@@ -5154,13 +5398,11 @@ The following are the possible values returned in the `AVSCODE` XML parameter:
 | `Y` | Address match only. |
 | `X` | Exact match, 5-digit zip. |
 
-Zip Code Requirements
----------------------
+## Zip Code Requirements
 
 We strongly suggest adding zip codes in transactions to reduce the decline rate as adding zip codes helps reduce fraud transactions. Card issuers have implemented very strict AVS verification, and issuers may decline key-in transactions that are missing or without proper zip codes.
 
-CVV Codes
----------
+## CVV Codes
 
 The following are the possible values returned in the `CVV` XML parameter:
 
@@ -5171,8 +5413,7 @@ The following are the possible values returned in the `CVV` XML parameter:
 | `G` | Verification unavailable due to international issuer non-participation (Visa only). |
 | `N` | No match. |
 
-US Decline Codes
-----------------
+## US Decline Codes
 
 The credit/debit card decline code from the US processors: [US Decline Codes](https://project.paywire.com/dbtranz/docs/Gateway/Payscout_Decline_Codes.pdf)
 
@@ -5189,13 +5430,11 @@ There are also some decline codes generated by the Paywire Gateway:
 | `K05` | The card's BIN was blocked. |
 | `K06` | The card's country was blocked. |
 
-ACH Response Codes
-------------------
+## ACH Response Codes
 
 The ACH response codes including NACHA return codes, NOC codes and the processor specific rejection codes: [ACH Response Codes](https://project.paywire.com/dbtranz/docs/Gateway/Paywire_ACH_Response_Codes.pdf)
 
-UnionPay SMS Decline Codes
---------------------------
+## UnionPay SMS Decline Codes
 
 | SMS Decline Code | Decline Message |
 | --- | --- |
@@ -5253,6 +5492,8 @@ UnionPay SMS Decline Codes
 | `S98` | File does not exist. |
 | `S99` | General error. |
 | `SA6` | Partial success. Successful transaction with defect. |
+
+## UnionPay Authorization Decline Codes
 
 | Authorization Decline Code | Message |
 | --- | --- |
@@ -5333,16 +5574,15 @@ UnionPay SMS Decline Codes
 | `AZ1` | Decline. |
 | `AZ3` | Decline. |
 
-ACH Verify Decline Codes
-------------------------
+## ACH Verify Decline Codes
 
 Paywire API Response for ACH verify decline.
 
-The Routing/Account number combination to generate the errors is available at in the following table: [ACH Bank Details.](https://project.paywire.com/dbtranz/docs/OSBP/files/Development.html#ACH-BankDetails)
+The Routing/Account number combination to generate the errors is available at in the following table: [ACH Bank Details.](#ACH-BankDetails)
 
 > Sample Response:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PAYMENTRESPONSE>
   <RESULT>ERROR</RESULT>
